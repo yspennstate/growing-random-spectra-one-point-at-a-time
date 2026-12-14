@@ -2,7 +2,7 @@
 
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem.
 
-Paper: [Growing_Spectra.pdf](Growing_Spectra.pdf) (source: [Growing_Spectra.tex](Growing_Spectra.tex)).
+Paper: [Growing_Spectra.pdf](Growing_Spectra.pdf) (source: [Growing_Spectra.tex](Growing_Spectra.tex)). Zenodo: [doi:10.5281/zenodo.25177808](https://doi.org/10.5281/zenodo.25177808).
 
 ## Abstract
 
