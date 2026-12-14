@@ -1,0 +1,72 @@
+Python 3.12.16   NumPy 2.3.5   SciPy 1.17.0
+
+examples.py
+GUE input, enlarged pair, reverse draw: 0.766407623885026 (0.766407623885026, -1.2822849803338083) 0.766407623885026
+Matching probabilities for Figure 3: (0.09639794174675119, 0.6125640120526556, 0.2910380462005931)
+All 24 label permutations, rotations and a lift change agree.
+One split of the example (degrees): [[20, 155], [65, 260]]
+
+check_matching.py
+Minimum of 2744 Bernstein coefficients of P = 1202539/6785280
+Separation frequencies 0 through 6 = 1, -1/2, 0, 0, 0, 0, 0
+This particular score fails on grids of sizes 4, 5, 6
+Both pair laws verified for Haar and root grids of sizes 7, 8, 9, 11, 13, 17, 32
+Degree at most five forces a positive weighted sum of P values to equal -1706342859/64
+
+check_small.py
+CUE3 normalization, three weighted averages, and all ordered pair laws verified
+Degree-six score on grid N=4 has first coefficient -4183/7068
+Degree-six score on grid N=5 has first coefficient -2435337/4825088
+Degree-six score on grid N=6 has first coefficient -3651761/7237632
+CUE4 grid N=4 verified for all 6 pair masses
+CUE4 grid N=5 verified for all 10 pair masses
+CUE4 grid N=6 verified for all 15 pair masses
+
+check_pivot.py
+Four sites uniform          39 common states,   39 visited,  12 positive pairs
+CP1 degrees 1,2 uniform    423 common states,  423 visited,  60 positive pairs
+CP1 degrees 1,3 uniform    283 common states,  283 visited,  90 positive pairs
+CP1 degrees 2,3 uniform    423 common states,  423 visited,  60 positive pairs
+Four sites tilted           39 common states,   39 visited,  12 positive pairs
+CP1 degrees 1,2 tilted     423 common states,  423 visited,  60 positive pairs
+CP1 degrees 1,3 tilted     283 common states,  283 visited,  90 positive pairs
+CP1 degrees 2,3 tilted     423 common states,  423 visited,  60 positive pairs
+Equality pivot               7 common states,    3 visited,   2 positive pairs
+
+check_sphere.py
+6 sites, 5 size pairs, 186 positive deletions, both marginals exact.
+7 sites, 6 size pairs, 441 positive deletions, both marginals exact.
+
+check_cue.py
+Directed pairs: 143412 disjoint, 2888 overlapping
+Symmetric majorant expectation = 7016950325/2051787
+E[B] <= 16994285/4962 < 3425
+Contradiction verified: RHS < 1467 < 1482.25 = LHS
+
+check_peaks.py
+Plane and disk peaks passed for 6889 ordered pairs each.
+
+check_coupling.py
+Law     sizes     sets       TV(0)        TV(300)     point TV    E[H]
+GUE     1 -> 2      120     2.437e-01    2.093e-16    1.051e-16   2.000000
+GUE     2 -> 3      560     3.065e-01    8.817e-08    1.304e-07   3.000000
+GUE     3 -> 4     1820     3.342e-01    2.215e-11    3.530e-11   4.000000
+CUE     1 -> 2      136     5.551e-17    5.551e-17    1.145e-16   2.000000
+CUE     2 -> 3      680     1.388e-01    5.619e-17    1.665e-16   3.000000
+CUE     3 -> 4     2380     1.833e-01    6.546e-17    3.053e-16   4.000000
+Ginibre 1 -> 2      276     2.077e-01    2.276e-16    1.535e-16   2.000000
+Ginibre 2 -> 3     2024     2.291e-01    2.562e-11    4.501e-11   3.000000
+Ginibre 3 -> 4    10626     2.514e-01    1.338e-04    2.610e-04   4.000000
+
+slice_check.py
+Passed 1545 ordered conditional comparisons on a discrete Gaussian grid.
+
+clock_demo.py
+Post-pin pairs 21, marked outcomes 42
+Exact bound on omitted probability per race exp(-T) = 2.06e-09
+Max observed joint or marginal discrepancy = 5.18e-13
+(0, 2, 5) -> (0, 5)
+(0, 2) -> (0, 2, 5)
+Inclusion checked for all 28 pair and 56 triple inputs (one draw each)
+
+All ten programs completed.

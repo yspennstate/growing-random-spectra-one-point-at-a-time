@@ -1,0 +1,101 @@
+﻿Assignment,Question or contribution,"Section, program or disposition"
+1,Mixed correlations obstruct negative dependence across colors,11
+2,Positive polynomial matching rule,10
+3,Alternative numerical split construction,Alternative
+4,Comparison with Schur products and nested projections,3
+5,First retained point on the sphere,"2, 5"
+6,External fields and the polygon inequalities,3
+7,Minimax and the absence of linear multipliers,3
+8,Changing the time scale of the clocks,Alternative
+9,Moving polynomial zeros and singular rates,A
+10,Projective spaces with arbitrary rank gaps,5
+11,Proportional fitting with forced zeros,B
+12,Strict determinant sums in more general spaces,Alternative
+13,Unit circle measures and an explicit triple rule,5
+14,Monotonicity of marginal divergences,B
+15,Independent matching arithmetic,10
+16,Survival at a moving zero,A
+17,Singular phase for measurable projection spaces,"2, A"
+18,Optimal degree in the cosine coordinates,10
+19,Low bandwidth obstruction for a five-point ansatz,Exploratory
+20,Laurent polynomial alternative to the matching rule,Alternative
+21,Continuity obstruction at four points,9
+22,Necessity by atomic concentration,3
+23,Entropy convergence exposition,B
+24,External fields and interpolation exposition,3
+25,Four-point matching rule and finite root grids,10
+26,Exact arithmetic and grid verification,code/check_matching.py
+27,Oscillatory cancellation and short windows,9
+28,Construction and uniqueness for the singular flow,A
+29,Projective contraction and quantitative retention,5
+30,Conditional sampling rules and Palm conditioning,2
+31,Bergman comparison and exhaustion on balls,6
+32,Necessity of univariate peak polynomials,4
+33,Interpolation near moving zeros audit,A
+34,Equicontinuity of the regularizations audit,A
+35,Nonradial kernel limits audit,6
+36,Converse using a family of integral tests,6
+37,Finite dimensional approximation on arbitrary domains,6
+38,Counterexample with positive curvature,6
+39,Complex submanifold extensions,Exploratory
+40,Triple endpoints and conditional transition density,9
+41,Exact small-grid edge weights,10
+42,Independent-copy argument for resonant lags,9
+43,Fixed-weight rigidity,9
+44,Bergman equivalence and counterexamples exposition,6
+45,Sharp Gaussian degree gap,4
+46,Convex radial weights and endpoint derivatives,4
+47,Equality on a set of positive mass audit,2
+48,Radial first-step interpretation,"1, 2"
+49,Symmetry of conditional sampling,2
+50,Scale covariance and invariant coupling,6
+51,Comparison after tensoring,3
+52,Projective weight exponents,4
+53,Polynomial comparison exposition,4
+54,Stopping bound and clipping audit,C
+55,Interpolation proof and finite examples audit,3
+56,Sharper constants for the finite obstruction,Alternative
+57,Averaging over symmetry groups,6
+58,Four auxiliary sites and complex conjugation,3
+59,Product tests of bounded rank,3
+60,Arbitrary-domain converse audit,6
+61,Hierarchy and strictness of product comparison,3
+62,Stationarity and resonant lags exposition,9
+63,"Split tests, covariances and cyclic ranks",11
+64,Averaging argument audit,6
+65,Phase-invariant convex functions,4
+66,Strictness at each tensor rank,3
+67,Limitations of averaging on the disk,Exploratory
+68,Moment conditions for splitting circle measures,10
+69,Balanced sets and integer exponents exposition,4
+70,Finite clock implementation considerations,Exploratory
+71,Finite pivot verification,code/check_pivot.py
+72,Numerical insertion and deletion on eight roots,code/clock_demo.py
+73,Small-grid and triple checks,code/check_small.py
+74,Necessary moments at arbitrary split sizes,10
+75,Near-Haar correction by cutoff iteration,Alternative
+76,Correction by switches using auxiliary points,10
+77,Contraction estimate for an alternative correction,Alternative
+78,Fourier bounds for the initial defect,10
+79,Four auxiliary points suffice,10
+80,Polarizing the split criterion,Exploratory
+81,Perturbation theorem and Cauchy transport,10
+82,Atomic measures and switch correction audit,10
+83,Boundary derivatives and phases audit,4
+84,Product comparison hierarchy audit,3
+85,Uniformity in the offset audit,9
+86,Measurability and continuation audit,A
+87,Testing the polarized criterion,Exploratory
+88,Uniform retention obstruction in higher dimension,5
+89,Schur Jacobian and Gaussian conventions audit,8
+90,Virtual isometries and prior constructions,1
+91,First step in the repulsion exponent,7
+92,Real Vandermonde minors and stable polynomials,7
+93,Metric interactions and a finite comparison test,7
+94,Explicit selection for symmetric measures,7
+95,Bounds for the anchor construction audit,10
+96,Reduced Palm coupling literature,B
+97,Directional probability bounds in projective space,5
+98,Exponent mixtures and the transitive three-point case,7
+99,Measurability and normalization of switches audit,10
+100,Review of perturbative splitting and regularity,10

@@ -1,0 +1,3314 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\colorlet{lake}{black}
+\colorlet{rust}{black!55}
+\usepackage[colorlinks,allcolors=black]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Pb}{\mathbb P}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\om}{\omega}
+\newcommand{\no}{\noindent}
+\newcommand{\var}{\varphi}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\rb}[1]{\left(#1\right)}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ch}[1]{Y_{-#1}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\Vd}{\operatorname{Vdm}}
+\newcommand{\trans}{\mathsf T}
+\hypersetup{pdfauthor={Yitzchak Shmalo},pdftitle={Growing random spectra one point at a time and the order of the eigenvalues}}
+\title[Growing random spectra]{Growing random spectra one point at a time\\ and the order of the eigenvalues}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 14, 2026}
+\begin{document}
+
+\begin{abstract}
+Lyons asked for natural monotone couplings of orthogonal polynomial ensembles. Given a configuration from either of two nested finite-rank projections, we give a rule for sampling the other configuration. The two rules use different clocks and have the same law of the first point kept and the time at which it is kept. We also give a characterization of comparison under all common changes of weight. For weighted Bergman processes on a domain in $\C^d$ it is equivalent to the existence, at each point, of a holomorphic function whose squared modulus touches the ratio of the weights from below. We obtain increasing couplings for the spherical ensembles, the Fock and ball processes, and the Gaussian orthogonal ensemble with fixed variance.
+
+We then consider the order in which the points are added. No stationary ordering exists for any fixed-weight univariate orthogonal polynomial ensemble admitting all sizes. On the circle the obstruction already occurs in a finite list. Nevertheless four Haar unitary eigenvalues can be split into two exchangeable pairs, each with the eigenvalue law of a Haar unitary of size two. We give an explicit rule and prove that the split persists under perturbations satisfying three moment conditions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $A$ be an $n\times n$ matrix from the Gaussian unitary ensemble (GUE). We would like to construct an $(n+1)\times(n+1)$ GUE matrix $B$ such that
+\[
+                 \operatorname{spec}(A)\subset\operatorname{spec}(B).
+\]
+If we add the usual independent Gaussian border, with the Hermitian symmetry imposed, we get the right distribution for $B$, but almost surely lose every eigenvalue of $A$. If we take a direct sum, we keep every eigenvalue. What distribution should we use for the extra eigenvalue?
+
+Already for $n=1$ there is a reason to ask the question in the other direction. Suppose the two eigenvalues of $B$ are $x$ and $y$. Which one should we keep? With standard Gaussian measure $\mu$ on the line, the ordered pair in random order has density $(x-y)^2/2$ relative to $\mu^2$. Keeping a uniformly chosen point gives density $(1+x^2)/2$ relative to $\mu$. We have kept large eigenvalues too often.
+
+Keep $x$ instead with probability
+\begin{equation}\label{eq:first}
+                     \frac{y^2}{x^2+y^2}.
+\end{equation}
+The density of the retained point relative to $\mu$ is now
+\[
+  \int (x-y)^2\frac{y^2}{x^2+y^2}\dd\mu(y)
+  =\int y^2\dd\mu(y)-2x\int\frac{y^3}{x^2+y^2}\dd\mu(y)=1.
+\]
+The second term disappears by symmetry. Reading the calculation in reverse gives the conditional distribution of the new eigenvalue. Draw $y$ from the probability measure $y^2\mu(dy)$ and keep its absolute value $r$. Given $r$, choose the positive sign with probability $(x-r)^2/(2(x^2+r^2))$. Thus the old point affects only the sign. The same calculation in the complex plane replaces the choice of sign by the choice of an angle.
+
+\subsection{Why the rule works}
+There is another interpretation of \eqref{eq:first}. Give $x$ and $y$ independent exponential clocks of rates $1/x^2$ and $1/y^2$, and keep the point whose clock rings first. Where do these rates come from? Relative to $\mu$, the expected densities of points in the two ensembles are $1$ and $1+x^2$. The rate at $x$ is the density we want to keep divided by the excess density. If almost the entire density at a location must survive, we want a point there to ring early.
+
+This suggests a rule in any dimension. If the densities are $p$ and $q$, run the upper clock at rate $v=p/(q-p)$ and the lower one at rate $1+v$. There are two things to check. First, these clocks see points at exactly the same rate at each location, since $vq=(1+v)p$. Second, if no clock has rung, we have learned something about every point. We must recompute the densities. The extra one in the lower rate was chosen precisely so that this new information changes the underlying weight in the same way in both ensembles. This is where having a fixed number of points matters.
+
+Theorem~\ref{thm:race} turns this observation into two conditional sampling rules. Only the configuration in hand is needed. For polynomial ensembles, a common point $x$ being kept means that both polynomial spaces acquire a factor $z-x$. We move $|z-x|^2$ into the common measure and start again with one fewer point. The analytic issue is real even for a Gaussian. The polynomial giving the excess density has zeros, and the zeros move as the weights change. Appendix~\ref{sec:singular} proves the flow exists and is unique through this apparent singularity.
+
+\subsection{Geometry of the comparison}
+On the sphere even the planar base weight changes with the degree. To raise the degree of a polynomial while comparing the two norms, we multiply it by a linear form which is one at a prescribed point and has modulus at most one everywhere else. The squared modulus of this form and the squared chordal distance normalized by the diameter add up to one (Figure~\ref{fig:chord}). These are exactly the two factors that occur in raising the degree and in keeping a point.
+
+How much of this argument is necessary? Require the comparison to survive multiplication of both weights by the same arbitrary positive function. In the finite case Theorem~\ref{thm:fields} characterizes this requirement by a pointwise interpolation condition. Requiring it also on products forces a common linear multiplier, and each level in the resulting hierarchy can be strict (Proposition~\ref{prop:tensor}). On a ball of radius $R$, for the change $w\mapsto w e^{-\delta |z|^2}$, the least increase in the degree cutoff is exactly $\lceil\delta R^2\rceil$. In several variables the increase in the number of points is the difference of the dimensions of the two polynomial spaces. For the two-dimensional complex ball, for example, increasing degree $n$ to $n+1$ adds $n+2$ points.
+
+For the full weighted Bergman spaces on any domain the answer has a simple form. For each $x$ we need a holomorphic function $h_x$ with
+\[
+            |h_x(z)|^2\le\frac{w_0(z)}{w_1(z)}
+       \quad\text{for every }z,\qquad
+            |h_x(x)|^2=\frac{w_0(x)}{w_1(x)}.
+\]
+Theorem~\ref{thm:bergman} proves necessity and sufficiency under common reweighting. A supporting plane to the logarithm of the ratio suffices when that logarithm is convex. This gives both intensity comparisons in \cite[\S3.8]{lyons} and increasing families in arbitrary complex dimension. Proposition~\ref{prop:symmetry} gives a joint translation, rotation and scaling symmetry in the Fock case.
+
+\subsection{What does the order of arrival remember?}
+Write $\mathrm{CUE}_n$ for the unordered eigenvalues of a Haar unitary matrix of size $n$, the circular unitary ensemble. Suppose we have grown such a spectrum one point at a time. Write down the eigenvalues in the order in which they arrived. The first two have the correct two-point law. Should the second and third also have it? Could we start reading the list at any position and get all the same laws?
+
+For the circle, rotation invariance gives a uniform distribution for every added point. This makes stationarity plausible. It fails because of a dependence between \emph{two} points. If all the windows were correct, two points arriving $d$ steps apart would have symmetrized angular separation density $1-\cos(d\theta)$ relative to uniform measure. Now the distance between arrival times prescribes an angular frequency. Theorem~\ref{thm:resonance} shows why these prescriptions are incompatible. Theorem~\ref{thm:windows} makes the contradiction quantitative on a list of $10\,000$ points. Corollary~\ref{cor:fixedweight} extends the impossibility to every fixed-weight univariate orthogonal polynomial ensemble of unbounded size.
+
+Prescribing a single split leaves more freedom. We can split four points into two pairs with both pair laws correct (Theorem~\ref{thm:matching}). In a weak neighborhood of Haar measure, such a split is possible exactly when the first three nonconstant Fourier moments vanish (Proposition~\ref{prop:split-moments} and Theorem~\ref{thm:perturb}). Indeed seven disjoint open arcs of positive Haar measure continue to have positive mass in a sufficiently small neighborhood. The general question for a separate split of each prescribed size remains open here.
+
+\subsection{Related work and scope}
+The existence of an inclusion coupling for nested projections follows from Lyons's stochastic domination theorem \cite{lyons03,lyons}. His question about a natural coupling motivates the construction here. See also Tripathi \cite{tripathi} for a proof of domination by expansion of determinants. The sampling algorithm of Hough, Krishnapur, Peres and Vir\'ag \cite{hkpv} samples a projection by successive conditioning. Here we must couple two different conditional laws after each choice. For a projection and its reduced Palm law this gives a special case of the simulation question of M{\o}ller and O'Reilly \cite{mo}. Proposition~\ref{prop:palm} also gives a convergent construction on compact windows with random point counts.
+
+There are several useful ways of putting random matrices of different sizes on the same probability space. For instance, the virtual isometries of Bourgade, Najnudel and Nikeghbali \cite[Proposition~4.5]{bnn} give a growth rule with interlacing eigenangles. Our requirement is equality of all the old spectral points. We keep the variance convention fixed and impose no principal submatrix condition. The same method applied to singular values gives a coupling of Gaussian data matrices as both dimensions grow with fixed difference. Section~\ref{sec:matrices} gives the matrix constructions. Section~\ref{sec:beta} treats the exponent one on the real line by a different argument, using Purbhoo's theorem \cite{purbhoo}. Here the conclusion for continuous measures is existence.
+
+For holomorphic sections and Bergman processes we refer to Berman \cite{berman} for the large-degree setting. The question here is when the entire configuration can be retained at the next degree or under a specified change in the weight. Finally, Appendices~\ref{sec:balancing} and~\ref{sec:error} give an alternative based on iterative proportional fitting \cite{rusch}. It selects the coupling of maximum conditional deletion entropy. For classical fixed weights we give an error bound at the actual input, which lets one stop a random acceptance decision almost surely. We do not have a practical complexity bound.
+
+
+\section{Choosing the first point to keep}\label{sec:clocks}
+
+Suppose we are given the larger of two configurations and want to
+keep $k$ of its points. It is enough to choose the first point to
+keep, provided we know how to continue conditionally. For this we
+give each point a clock. We also design a race that can be run on
+the smaller configuration alone. The two winners must have the same
+joint law of time and location. The time is useful information.
+Conditional on the clocks having stayed silent, both ensembles will
+have undergone exactly the same change of measure.
+
+\subsection{Projection laws and the effect of a hit}
+Let $\nu$ be a $\sigma$-finite measure on a standard Borel space $S$.
+Take spaces $U,V$ of dimensions $k<\ell$ in $L^2(\nu)$, choosing
+measurable versions of basis functions once and for all. Write $u(x)$
+for the row of basis values for $U$ and
+$G_U(\nu)=\int u^*u\dd\nu$ for its Gram matrix. The projection law
+$\Pb^U_\nu$ in uniform random order is
+\begin{equation}\label{detlaw}
+ \frac{|\det [u_j(x_i)]_{i,j=1}^k|^2}{k!\det G_U(\nu)}
+ \prod_{i=1}^k\nu(dx_i).
+\end{equation}
+Expanding both determinants in the squared modulus gives the
+normalization. A change of basis cancels from the quotient.
+Coincident rows have zero weight, even for atomic $\nu$. Rank zero
+means the empty set.
+
+The first intensity is $p_\nu(x)\nu(dx)$, where
+\[
+ p_\nu(x)=u(x)G_U(\nu)^{-1}u(x)^*
+ =\sup_{0\ne f\in U}\frac{|f(x)|^2}{\int |f|^2\dd\nu}.
+\]
+Write $q_\nu$ for the corresponding diagonal kernel of $V$.
+Pinning a point $x$ replaces $U$ by
+$U_x=\{f\in U\mid f(x)=0\}$. More precisely, for nonnegative
+measurable $F$,
+\begin{equation}\label{eq:pin}
+ \E_{\Pb^U_\nu}\sum_{x\in X}F(x,X\setminus\{x\})
+ =\int p_\nu(x)\,\E_{\Pb^{U_x}_\nu}F(x,X')\dd\nu(x),
+\end{equation}
+where $X'$ denotes the remaining configuration. Indeed at each $x$
+of nonzero evaluation, choose an orthonormal basis with last $k-1$
+vectors spanning $U_x$. The first vector has squared value $p_\nu(x)$
+there by the evaluation formula. Expand along the row at $x$ in
+\eqref{detlaw} and count the $k$ possible labels of $x$. This proves
+both the intensity formula and the assertion that the reduced Palm
+law, the law of the other points at a typical occurrence of $x$,
+is $\Pb^{U_x}_\nu$.
+
+\subsection{Choosing the rates}
+Start a stage with $k>0$. Give the upper points independent clocks
+with time-dependent rates $v_t(x)$. Silence until $t$ multiplies the
+density by a product of one-point survival probabilities. Consequently
+the conditional upper law is $\Pb^V_{\nu_t}$, with
+\begin{equation}\label{clockmeasure}
+ w_t(x)=\exp\left(-\int_0^t v_s(x)\dd s\right),\qquad
+ \nu_t=w_t\nu .
+\end{equation}
+On the lower points we can add one to each rate. The extra factor
+$e^{-kt}$ in the probability of silence is constant over all lower
+configurations, so the conditional lower law is $\Pb^U_{\nu_t}$.
+Write $p_t=p_{\nu_t}$ and $q_t=q_{\nu_t}$. At a given location,
+matching the two rates of arrival conditional on silence requires
+\begin{equation}\label{rate}
+ (1+v_t)p_t=v_t q_t,\qquad
+ v_t=\frac{p_t}{q_t-p_t}.
+\end{equation}
+There is a probabilistic way to read the quotient. In \emph{any} inclusion coupling of the current laws, pick a point uniformly from the larger set, without looking at the smaller set. Its density is $q_t/\ell$. Its subdensity on the event that it belongs to the smaller set is $p_t/\ell$, by counting. Thus, given only its location, the odds that this point is to be kept are exactly $v_t$. Looking at all the other points would change those odds. The clock construction turns this one-point information into a rule for the whole configuration by updating it after every wait.
+
+The rates themselves are determined by the two evolving Gram
+matrices. Put $v_t=0$ at common zeros. We deal below with equality
+at positive values.
+
+Call the comparison \emph{regular} if, for every common sequence of
+pins dropping both ranks by one at each step, including no pins,
+the remaining spaces satisfy
+\begin{equation}\label{eq:strictclock}
+ q_\rho\ge (1+c)p_\rho\quad \nu\text{-almost everywhere}
+\end{equation}
+for every $\rho=w\nu$, $0\le w\le1$, for which both Gram matrices
+are nonsingular. Here $c>0$ may depend on the pins and on $\rho$.
+In fact one need only check the measures reached in the construction
+and their finite time limits with nonsingular Grams.
+
+\begin{theorem}[Two races]\label{thm:race}
+For a regular comparison, the following rules sample the two
+conditional distributions of one coupling
+$X\sim\Pb^U_\nu$, $Y\sim\Pb^V_\nu$, $X\subseteq Y$.
+\begin{enumerate}
+\item Given $Y$, run the clocks at rates $v_t$ on its remaining
+points. Keep the first point $x$ to ring, remove it from the race,
+and restart at time zero with
+$(U_x,V_x,\nu_t)$, where $t$ was its ringing time. Return the
+points kept when the lower rank reaches zero.
+\item Given $X$, run the clocks at rates $1+v_t$ on its remaining
+points. Record the first ring, remove its point from the race and
+restart with the same update. When the lower rank reaches zero, draw
+the remaining upper projection with the current measure and adjoin
+its points to $X$.
+\end{enumerate}
+For every nested pair $U\subset V$ of finite ranks the same
+conclusion holds, using successive rank-one extensions and the
+preliminary step for equality in the proof.
+\end{theorem}
+
+\begin{proof}
+We first justify the flow in the regular case, then prove the
+matching assertion in a form allowing unbounded rates.
+
+\sub{Existence for a regular comparison}
+Solve $\dot w_t=-v_t w_t$ from $w_0=1$ in $L^\infty(\nu)$.
+The map from $w$ to each Gram matrix is bounded linear since
+the basis functions are square integrable. Near a positive definite
+matrix $G$, perturbing it by $E$ changes every nonzero inverse
+quadratic form $aG^{-1}a^*$ by a relative error at most
+$C\norm E$, uniformly in the row $a$. This follows by factoring out
+$G^{1/2}$ and bounding the inverse of $I+G^{-1/2}EG^{-1/2}$.
+Thus $p/q$ is locally Lipschitz in the two matrices uniformly
+where $q>0$, by \eqref{eq:strictclock}. The zero rows are fixed and
+$p/q$ stays bounded away from one. The same Lipschitz property holds
+for $v=(p/q)/(1-p/q)$, giving local existence and uniqueness.
+
+The solution has the form \eqref{clockmeasure}, so it decreases
+pointwise. At a finite maximal time $T$ the Grams have limits by
+dominated convergence. If both limits are nonsingular,
+\eqref{eq:strictclock} at the limit bounds $v_t$ uniformly near
+$T$. The weights then converge in $L^\infty$ and local existence
+continues the solution. Thus at a finite endpoint at least one
+determinant tends to zero.
+
+\sub{Matching the first ring}
+On $[0,T)$ we only need the following properties. Both Grams are
+nonsingular, \eqref{rate} holds $\nu_t$-almost everywhere, and for
+$\nu$-almost every $x$ the survival $w_t(x)$ is locally absolutely
+continuous with loss density $v_t(x)w_t(x)$, taken as zero after
+survival vanishes. When $T<\infty$ we require the determinant
+conclusion just proved.
+
+Write $S_U,S_V$ for the probabilities of silence averaged over
+the respective input laws. By \eqref{detlaw},
+\begin{equation}\label{eq:silence}
+ S_U(t)=e^{-kt}\frac{\det G_U(\nu_t)}{\det G_U(\nu)},\qquad
+ S_V(t)=\frac{\det G_V(\nu_t)}{\det G_V(\nu)}.
+\end{equation}
+For the lower race the first ring at $(t,x)$ and the remaining
+configuration $X'$ have joint law
+\[
+ S_U(t)(1+v_t(x))p_t(x)\,\nu_t(dx)\dd t\,
+     \Pb^{U_x}_{\nu_t}(dX').
+\]
+Indeed, for a fixed input take the loss density of one clock times
+the survivals of the others, sum over the choice of clock, then
+apply \eqref{eq:pin} to the tilted law. The upper formula replaces
+$S_U,1+v_t,p_t,U_x$ by $S_V,v_t,q_t,V_x$. These computations use
+Tonelli on nonnegative densities. In particular both survival
+functions are locally absolutely continuous, even if an instantaneous
+mean rate is infinite at some times.
+
+Integrating over the mark and dividing by survival gives almost
+everywhere
+\[
+ -(\log S_U)'=\int(1+v_t)p_t\dd\nu_t
+             =\int v_tq_t\dd\nu_t=-(\log S_V)' .
+\]
+Both start at one, so survival and the joint law of time and
+location agree. At a finite endpoint \eqref{eq:silence} gives zero
+limiting survival for at least one race and hence for both. At
+infinite time use $S_U(t)\le e^{-kt}$. Thus a first ring occurs
+almost surely, without a tie.
+
+Conditionally on this common mark, the two remaining laws are
+exactly the projections in the restart. By induction on $k$ they
+have the asserted coupling in both directions. Mixing these
+couplings over the common mark and putting $x$ back in both sets
+proves the claim. At rank zero the only lower set is empty. The
+upper sample can then be drawn one point at a time by
+\eqref{eq:pin}, choosing a point with intensity divided by the
+current rank and passing to its vanishing subspace.
+
+\sub{Nested spaces and equality}
+It suffices to treat $V=U+\operatorname{span}\{g\}$ of dimension
+$k+1$, since we can fix a flag from $U$ to $V$ and compose the
+forward kernels along it, or the reverse kernels in reverse order.
+The resulting joint laws agree by successive conditioning.
+A common pin of nonzero lower evaluation preserves this nesting
+and rank difference.
+
+At the start of each stage discard zero rows of $(u,g)$ and, if
+needed, divide the row by its Euclidean length, multiplying the
+measure by the squared length. This gives a finite measure and unit
+rows. It preserves both laws by \eqref{detlaw} and rescales the
+two diagonal kernels by the same factor. Let $r=g-uc$ be the
+orthogonal residual of $g$ against $U$ and $h=\int|r|^2\dd\nu$.
+The extra orthonormal vector $r/\sqrt h$ gives
+\[
+ q_\nu-p_\nu=|r|^2/h.
+\]
+On $N=\{r=0\}$ the two intensities already agree. If $\nu(N)>0$,
+first give both races the identical rate $\ind_N$ per point.
+At time $s$ of this preliminary race the common measure is
+$e^{-s\ind_N}\nu$. The residual and its norm do not change, since
+$r$ vanishes on the region being reweighted. The marked rates
+therefore agree throughout. The preceding first-ring calculation,
+now with identical hazards, applies on every finite interval.
+
+A preliminary ring gives the usual common pin and restart with
+the reweighted measure. If there is no such ring, discard $N$
+from the base and proceed with the same ranks. In practice this
+branch is determined at once by whether the supplied configuration
+meets $N$. The two probabilities of this branch agree by passage
+to the limit in the survivals. When positive, both restricted
+Grams are nonsingular by the determinant ratios, and the conditional
+laws are the restricted projections. The residual is unchanged,
+so now its zero set is null.
+
+With this initial condition Theorem~\ref{thm:flow} in
+Appendix~\ref{sec:singular} supplies \eqref{clockmeasure}--\eqref{rate}
+up to Gram singularity, with the survival properties used above.
+In particular a point that encounters a residual zero during the
+flow has lost all its survival continuously by that time. Thus
+moving zeros contribute no missing mass to the first-ring formulas.
+This completes the induction also for nested spaces.
+
+\sub{Sampling and measurability}
+Only the supplied set runs a race. At each restart assign fresh
+independent mean-one exponential thresholds to its remaining
+points. Use the first time any integrated hazard reaches its
+threshold. A point whose threshold is never reached has waiting
+time infinity. The terminal projection draw is needed only in the
+forward direction.
+
+These rules give measurable kernels. Choose bases for evaluation
+kernels by elimination with the first nonzero pivot. In the nested
+case measurability of the flow is part of Theorem~\ref{thm:flow}.
+For the regular case, in the inverse formulas first raise eigenvalues
+below $1/n$ to $1/n$ and cap $p/q$ at $1-1/n$, setting the quotient
+to zero where $q=0$. On $0\le w\le1$ the resulting rate is bounded
+and Lipschitz in $w$. Indeed the matrix cutoff is a metric projection
+in Frobenius norm, and the relative estimates above apply uniformly
+to the capped quotient. Picard iteration of \eqref{clockmeasure}
+from $1$ now uses only measurable integrations and converges on
+every bounded interval by the iterated integral bound. On any
+compact interval before $T$ the true Grams have a uniform positive
+lower bound and $p/q$ a uniform gap from one, by local continuity
+and compactness. Thus for all sufficiently large $n$ the true path
+itself solves the cutoff equation there. Taking the limit gives
+measurable survival probabilities. Testing at rational times
+recovers the first ring almost surely, since it precedes $T$.
+\end{proof}
+
+\subsection{Which symmetries does the coupling keep?}
+The rates are intrinsic. Multiplying every basis function by the same nonvanishing function $a$ and dividing the measure by $|a|^2$ changes both diagonal kernels by $|a|^2$. Their quotient is unchanged. More generally any symmetry of the two laws transports a product tilt to the corresponding product tilt, and therefore transports the two tilted intensity measures as well. Their density ratio and the set where they coincide determine the clocks. Uniqueness of the evolution, followed by the Palm identity at each restart, gives equivariance for each fixed symmetry, up to null sets. When we compose several transitions the symmetry has to preserve the intermediate laws too. In particular the circle construction commutes with rotations and the uniform sphere construction with rotations of the sphere.
+
+\subsection{Polynomial ensembles}
+For an atomless base on $\C$ with finite moments through order $2k$,
+take polynomials of degrees at most $k-1$ and $k$. The squared
+determinant in \eqref{detlaw} for the monomial basis is the squared
+Vandermonde. The residual for $g(z)=z^k$ is the current monic
+orthogonal polynomial $r_t$ of degree $k$, so the upper rate is
+$h_t p_t/|r_t|^2$. There is no preliminary race, since $r_0$
+has finitely many roots, and Corollary~\ref{cor:flow-global} gives
+$T=\infty$. A hit at $x$ puts a common factor $z-x$ into both
+spaces. Transfer its squared modulus to the current measure and
+decrease each degree by one. This preserves the rate away from
+$x$ and leaves enough finite moments for the next stage. At lower
+rank zero, insertion amounts to drawing one point from the final
+measure divided by its mass.
+
+Every order of $k$ distinct upper labels has positive probability
+for almost every upper input. Indeed fix such an order and restrict
+all waiting times to $(0,1)$. Given previous winners and times,
+the other locations avoid the finitely many initial roots at this
+stage for product-almost every choice of those locations. All their
+rates are then finite, continuous and positive for a short interval
+from zero. By Fubini this holds for almost every original tuple and
+almost every vector of previous times, at every stage. The joint
+density of the prescribed rings is therefore positive on a set of
+positive time volume, by successively extending each admissible
+history through a short interval, ignoring null sets. The upper law
+is absolutely continuous with respect to product measure.
+
+\begin{example}
+Let $\nu$ be a symmetric probability on $\R$ with finite positive
+second moment, $U=\operatorname{span}\{1\}$ and
+$V=\operatorname{span}\{1,x\}$. A point at zero, if present in the
+upper pair, wins the preliminary race. Otherwise symmetry persists
+by uniqueness and the upper rate at $x\ne0$ is
+\[
+ \frac{\int z^2\dd\nu_t(z)}{\nu_t(\R)}\,\frac1{x^2}
+\]
+in the original coordinates. The common time factor cancels in
+the choice of winner. From a pair $\{x,y\}$ one therefore keeps
+$x$ with probability $y^2/(x^2+y^2)$, including the case of a zero.
+\end{example}
+
+\begin{remark}
+The matching argument uses fixed cardinality but needs no
+determinant. For two simple processes of sizes $k<\ell$, tilt
+each law by $\prod_{x\in X}w(x)$ and normalize. Use their tilted
+intensities relative to $w\nu$ and their reduced Palm laws at a
+hit. The normalizing constants replace the determinant ratios in
+\eqref{eq:silence}. For example, a sufficient condition at each
+stage is \eqref{eq:strictclock} uniformly over all positive tilts
+$0<w\le1$, now with $\nu$ the sum of the two initial intensities
+at that stage. Indeed the tilted lower diagonal is the initial
+density times the reduced Palm expectation of the product of the
+remaining weights, divided by the normalizing constant. On
+$a\le w\le1$ with $a>0$ these product expectations and constants
+are Lipschitz in $w$ and bounded away from zero. This gives the
+same local Lipschitz estimate for the rate, and $v\le1/c$ prevents
+finite time escape. The condition must persist at the successive
+Palm restarts.
+\end{remark}
+
+
+\section{Comparison under every common external field}\label{sec:finite}
+
+Comparing the chances of seeing a single point is usually too weak to
+produce an inclusion coupling. For projection processes it suffices to
+repeat this test after every common positive reweighting. The reason is
+that the family of tests detects a pointwise interpolation property
+which survives conditioning.
+
+\subsection{Choosing which site to reveal}
+The fixed-size identity used in the Feder--Mihail induction
+\cite{pem} gives a randomized choice of the next site.
+
+\begin{lemma}[Random pivot]\label{lem:pivot}
+Let $P,Q$ be laws on subsets of a finite set $E$, with $P$ of fixed
+size. After any common specification of present and absent sites
+having positive probability under both laws, suppose the remaining
+inclusion probabilities satisfy $p_i\le q_i$ for each $i$. This
+includes the empty specification. Given $Y\sim Q$, one can sample
+$X\subseteq Y$ with law $P$ by the following recursion.
+\end{lemma}
+\begin{proof}
+Write $I=\{i\in E\mid 0<p_i<1\}$. If $I$ is empty, $X$ is
+deterministic and $Y$ contains its forced sites almost surely.
+If some $i\in I$ has $p_i=q_i$, choose one such site. Otherwise
+choose $i\in I$ independently of $Y$ with probabilities proportional to
+\begin{equation}\label{eq:pivot}
+ v_i=\frac{p_i(1-p_i)}{q_i-p_i}.
+\end{equation}
+Copy its bit from $Y$ to $X$, then recurse on the remaining sites
+with both laws conditioned on this bit. Every reached branch has
+positive probability for both laws, even when $q_i=1$.
+
+By induction on $|E|$, for a fixed choice of $i$ the resulting lower
+law has density relative to $P$ given by
+\[
+ \frac{q_i}{p_i}X_i+\frac{1-q_i}{1-p_i}(1-X_i)
+ =1+\frac{q_i-p_i}{p_i(1-p_i)}(X_i-p_i),
+ \qquad X_i=\ind_{\{i\in X\}}.
+\]
+In the equality case this is one. Otherwise averaging with
+\eqref{eq:pivot} gives one since $\sum_{i\in I}(X_i-p_i)=0$
+$P$-almost surely.
+\end{proof}
+
+\subsection{An interpolation criterion}
+Take $U,V\subseteq\C^E$ with counting measure. A field $w_i>0$
+replaces each space $W$ by $\sqrt w\,W$ through coordinatewise
+multiplication. Equivalently, it tilts each set probability by
+$\prod_{i\in X}w_i$ followed by normalization, by the squared-minor
+formula for the projection law.
+
+\begin{theorem}\label{thm:fields}
+The following conditions are equivalent.
+\begin{enumerate}
+\item For every field the projection laws of $\sqrt w\,U,\sqrt w\,V$
+admit a coupling $X\subseteq Y$.
+\item For every field their inclusion probabilities satisfy $p_i\le q_i$
+at every site.
+\item For each $i$ and $u\in U$ there exists $v\in V$ with
+$v_i=u_i$ and $|v_j|\le |u_j|$ for all $j$.
+\item For every $i$, $u\in U$ and $h\in V^\perp$,
+\begin{equation}\label{eq:polygon}
+ |u_i h_i|\le\sum_{j\ne i}|u_j h_j|.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first assertion implies the second. For the converse direction
+through interpolation, the inclusion probability at $i$ for
+$\sqrt w\,W$ is the squared norm of evaluation,
+\[
+ \sup_{0\ne f\in W}\frac{w_i |f_i|^2}{\sum_j w_j |f_j|^2},
+\]
+taken as zero for $W=0$. Fix $u_i\ne0$, since otherwise $v=0$
+suffices. By the second assertion $V$ attains $u_i$ at $i$, and
+\[
+ \min_{v\in V,\ v_i=u_i}\sum_j w_j |v_j|^2\le \sum_j w_j |u_j|^2 .
+\]
+The upward closure in $\R^E$ of the vectors $(|v_j|^2)_j$ in this
+minimum is convex by Jensen's inequality and closed by taking bounded
+subsequences of witnesses. If it excluded $(|u_j|^2)_j$, strict
+separation would contradict this bound. Indeed a separating linear
+functional bounded below on the closure has nonnegative coefficients,
+and adding a sufficiently small positive constant to each preserves
+the gap by nonnegativity of all coordinates.
+
+The third assertion implies the inclusion probability inequality
+by the same quotient. It persists under common scaling, imposing
+common zeros and restriction. Conditioning a projection law on
+presence at $A$ and absence at $B$ gives the projection on
+\[
+ \{f|_{E\setminus(A\cup B)}\mid f\in W,\ f|_A=0\}
+\]
+on the remaining sites \cite[Eq.~(6.5)]{lyons03}. Indeed an allowed
+nonzero maximal minor ensures evaluation onto $\C^A$ is surjective.
+Choose a basis adapted to its kernel. Each allowed minor factors by
+block expansion into a fixed nonzero determinant times a minor of
+the restricted kernel basis, which thus retains full rank.
+Lemma~\ref{lem:pivot} now proves the first assertion.
+
+Finally project the compact convex set
+$\{v\mid v_i=u_i,\ |v_j|\le |u_j|\ (j\ne i)\}$ orthogonally onto
+$V^\perp$. It contains zero after projection precisely when its
+support function is nonnegative in every direction $h\in V^\perp$.
+That function is
+$\Re(\overline h_i u_i)+\sum_{j\ne i}|h_j u_j|$.
+Varying the phase of $h$ gives exactly \eqref{eq:polygon}.
+\end{proof}
+
+\subsection{How much linearity is needed?}
+A sufficient condition is a diagonal contraction $D_i$ at each site
+with $(D_i)_{ii}=1$ and $D_i U\subseteq V$. This includes ordinary
+nesting \cite[Thm.~6.2]{lyons03}. It also follows if the projections
+$P_U,P_V$ satisfy $P_U\circ C\le P_V$ for a positive semidefinite
+matrix $C$ with unit diagonal, where $\circ$ denotes entrywise
+product. Indeed, writing $C=\sum_k d_k d_k^*$ shows that each
+$\operatorname{diag}(d_k)U$ lies in $V$, by positivity of the
+summands of $P_U\circ C$. Column $i$ of $C$ therefore supplies the
+desired diagonal by Cauchy--Schwarz.
+
+The reverse implication fails for
+\[
+ U=\operatorname{span}\{(1,1,1,1)\},\qquad
+ V=\{(a,b,r(a+b),r(a-b))\mid a,b\in\C\},\qquad r=3/5.
+\]
+Take diagonals in $V$ with $(a,b)$ respectively $(1,0),(0,1)$,
+$(5/6,5/6),(5/6,-5/6)$. Each contracts strictly off its chosen site.
+But $C/4\le P_V$ would force every $d_k\in V$, whence
+$C_{33}+C_{44}=2r^2(C_{11}+C_{22})$ by the parallelogram identity,
+contradicting the unit diagonal.
+
+Even the diagonal contractions can fail. At $z=0,1,2,3,\mathrm i,2\mathrm i$
+put $s_z=(1,z)^{\mathsf T}/\sqrt{1+|z|^2}$. Let $U$ evaluate linear forms on
+$s_z$ and $V$ homogeneous quadratics on $\overline{s_z}$. Given
+$u\in U$, the vector with entries
+$\overline{u_j(s_i^*s_j)}$, up to a common phase, interpolates $u_i$
+and contracts strictly away from $i$ wherever $u_j\ne0$.
+Yet applying any diagonal multiplier from $U$ into $V$ to the two
+coordinate forms gives polynomials $A,B$ of degree at most two with
+$zA(\bar z)=B(\bar z)$ on these sites. The four real sites force
+$B(t)=tA(t)$ identically, so $\deg A\le1$ unless $A=0$.
+The other two force $A=0$, hence the multiplier vanishes.
+
+This separation persists for suitable perturbations even allowing
+conjugation of either space. All maximal minors are nonzero by
+Vandermonde, so unit $u\in U$ and $h\in V^\perp$ have at least five
+and four nonzero entries respectively. Their supports overlap off
+every $i$. Orthogonality to the strict interpolant thus makes
+\eqref{eq:polygon} strict. Compactness preserves this strictness
+nearby, even with the right side multiplied by some $1-\epsilon<1$.
+The support function proof gives the corresponding contraction
+off $i$, hence strict marginal comparison under every field since
+no nonzero $u$ is supported at $i$ alone. For basis matrices $F,G$
+the existence of a nonzero multiplier is a rank drop of
+$d\mapsto (I-P_V)\operatorname{diag}(d)F$. Clearing $\det(G^*G)$
+makes this a real algebraic condition, proper by the example.
+Its finitely many conjugated copies have union with empty interior,
+so one may avoid all of them while retaining strictness and all
+nonzero minors.
+
+\subsection{Continuous functions}
+\begin{corollary}\label{cor:compactfields}
+Let $\nu$ be a full-support probability on a compact metric space $S$
+and $U,V$ finite-dimensional complex subspaces of $C(S)$. The first
+three assertions of Theorem~\ref{thm:fields} remain equivalent with
+positive continuous fields, first intensity measures in place of
+inclusion probabilities, and pointwise interpolation on $S$.
+\end{corollary}
+\begin{proof}
+Inclusion orders intensities. For the spaces $\sqrt w\,U,\sqrt w\,V$
+write $p,q$ for their diagonal kernels relative to $\nu$. Thus
+\[
+ p(x)=w(x)\sup_{0\ne u\in U}
+ \frac{|u(x)|^2}{\int |u|^2 w\dd\nu},
+\]
+and likewise for $q$. Ordered intensities imply $p\le q$ everywhere
+by continuity and full support.
+
+Fix $x,u$ with $u(x)\ne0$. Choose finitely many sites separating
+$V$ by spanning its dual with evaluations. On any finite set
+containing these sites and $x$, approximate arbitrary positive
+atomic masses by continuous bumps normalized against $\nu$ in
+shrinking balls, adding a vanishing positive constant to the field.
+All Gram entries converge and the limiting Gram for $V$ is invertible.
+Hence the constrained minimum for $v(x)=u(x)$ converges, by the
+inverse Gram formula for the evaluation norm. Its bound by the
+squared norm of $u$ passes to the limit. The separation argument
+above gives an interpolant on this finite set. The separating sites
+bound all such witnesses in a fixed compact set, so the finite
+intersection property gives a global one.
+
+Conversely approximate $w\nu$ weakly by finite positive atomic
+measures. Both Gram matrices eventually have full rank and
+interpolation survives restriction. Apply Theorem~\ref{thm:fields}
+with the atomic masses as field. Uniformly ordered tuples converge
+in law by continuity of the squared basis determinants and positivity
+of the limiting normalizations. A joint subsequential limit exists
+by compactness and preserves inclusion, a finite union of closed
+coordinate matching conditions.
+\end{proof}
+
+If $V$ can attain a prescribed nonzero $u(x)$ but interpolation
+fails, at most $2\dim_{\C} V-1$ other sites witness the failure.
+Indeed the compactness argument reduces failure to finitely many
+convex constraints $|v(y)|\le |u(y)|$ in the real affine space
+$v(x)=u(x)$ inside $V$, of dimension $2\dim_{\C} V-2$.
+Apply Helly's theorem in that space.
+
+
+\subsection{Comparison on product spaces}\label{sec:tensor}
+
+Why seek a single multiplier that works for every $u$ at a given site?
+On a product space, interpolating the columns of an array separately
+may destroy the linear relations among them. A common multiplier
+preserves these relations. We show that comparison on all products
+forces such a multiplier.
+
+Return to finite $E$ and write $U\preceq V$ for the equivalent
+conditions of Theorem~\ref{thm:fields}. Write $U\cdot W$ for the
+span of pointwise products on $E$.
+
+\begin{proposition}\label{prop:tensor}
+For each integer $k\ge1$ the following are equivalent.
+\begin{enumerate}
+\item $U\otimes W\preceq V\otimes W$ for every finite $T$ and
+$W\subseteq\C^T$ of dimension at most $k$, allowing arbitrary
+fields on $E\times T$.
+\item $U\cdot W\preceq V\cdot W$ for every $W\subseteq\C^E$
+of dimension at most $k$.
+\item For every $i\in E$,
+\[
+ |z_i|\le\sum_{j\ne i}|z_j|\qquad\text{whenever}\qquad
+ z=\sum_{\ell=1}^k u_\ell\overline{h_\ell},\quad
+ u_\ell\in U,\quad h_\ell\in V^\perp .
+\]
+\end{enumerate}
+For $k\ge\min(\dim U,\dim V^\perp)$ these conditions are equivalent
+to the existence, for each $i$, of a diagonal contraction $D_i$
+with $(D_i)_{ii}=1$ and $D_i U\subseteq V$.
+\end{proposition}
+
+\begin{proof}
+Restrict interpolation on $E\times E$ to the diagonal to obtain
+the second assertion from the first. Now take $W$ spanned by the
+$\overline{h_\ell}$. Then $z\in U\cdot W$ and the constant one
+annihilates $V\cdot W$, so \eqref{eq:polygon} gives the third assertion.
+
+Conversely take $A=\sum_\ell u_\ell\otimes w_\ell\in U\otimes W$
+with at most $k$ terms and $H\perp V\otimes W$. The row sums
+\[
+ z_j=\sum_{s\in T}A_{js}\overline{H_{js}}
+\]
+have the required form since $h_\ell=H\overline{w_\ell}\in V^\perp$.
+Thus
+\[
+ |A_{it}\overline{H_{it}}|
+ \le \sum_{s\ne t}|A_{is}H_{is}|+\sum_{j\ne i}|z_j|
+ \le \sum_{(j,s)\ne(i,t)}|A_{js}H_{js}|.
+\]
+This proves the first assertion.
+
+Expanding either factor in a basis shows that at the stated threshold
+the vectors $z$ exhaust $U\cdot\overline{V^\perp}$. The third
+assertion makes $z_{E\setminus\{i\}}\mapsto -z_i$ a well-defined
+contractive functional on the restriction of this space to the
+other sites with the $\ell^1$ norm. Extend it by Hahn--Banach
+to obtain coefficients $|d_j|\le1$ for $j\ne i$.
+Setting $d_i=1$ gives $\sum_j d_j z_j=0$, exactly the required
+mapping property for $D_i=\operatorname{diag}(d)$. Conversely
+$D_i\otimes I$ interpolates at every $(i,t)$.
+\end{proof}
+
+\sub{Sharpness in dimension}
+The threshold is sharp for every $r\ge2$. Take $U,V^\perp$ to be
+the complex column spaces of real matrices $F,G$ with $r$ columns each.
+For $X\in\C^{r\times r}$ choose the paired rows of $F,G$ so that
+the diagonal of $FXG^{\mathsf T}$ lists $X_{11}$ once and
+two copies of each of
+\[
+ M X_{ab}\quad(a\ne b),\qquad
+ M(e_1+e_a)^{\mathsf T}X(e_1-e_a)\quad(2\le a\le r).
+\]
+These prescriptions hold simultaneously for all $X$ since each
+expression has the form $f^{\mathsf T}Xg$. The off-diagonal entries
+ensure both matrices have full rank for $M>0$. The repeated coordinates vanish
+simultaneously only on scalar matrices. Thus on the compact set of
+singular complex matrices of unit Frobenius norm the sum of their
+moduli for $M=1$ has positive minimum $\delta$. With $M=1/\delta$
+this sum bounds $|X_{11}|$ for every singular $X$ by homogeneity.
+Each repeated coordinate is controlled by its twin. This verifies
+all tests through $k=r-1$, since writing $u_\ell=Fa_\ell$ and
+$h_\ell=Gb_\ell$ gives $X=\sum_\ell a_\ell b_\ell^*$ of rank at
+most $k$, and every such $X$ occurs. At $k=r$
+the identity matrix violates the test at the first coordinate.
+
+\sub{Four auxiliary sites}
+On $\{0,1,2,\mathrm i\}$ let $U=W=\operatorname{span}\{1,z\}$
+and $V=\overline U$. Conjugation gives equality of the laws under
+every field. Yet $z-t\in U\otimes W$ cannot be interpolated at
+$(1,0)$ by $A(\bar z)-tB(\bar z)\in V\otimes W$ with $A,B$
+affine. Vanishing on the diagonal at three real sites forces
+$A(x)=xB(x)$ identically, so $B$ is constant. The imaginary site
+forces this constant to vanish. For this pair four auxiliary sites
+are necessary. Every space on at most three sites has a real basis
+after multiplying coordinates by phases, as is immediate for a line
+or a hyperplane. Hence the two tensor spaces then agree up to
+conjugation and coordinate phases, preserving equality under every field.
+
+
+\section{Sharp degree gaps for weighted polynomials}\label{sec:polynomial}
+
+How many extra degrees are needed to compensate for a change of weight?
+By prescribing zeros of test polynomials we can force a common
+multiplier for all functions at a prescribed site.
+This reduces the comparison to a question independent of the starting
+degree.
+
+Let $S\subset\C^d$ be compact with a full-support probability $\nu$.
+Write $\mathcal P_n$ for the holomorphic polynomials of total degree
+at most $n$, restricted to $S$. For positive continuous weights
+$w_0,w_1$ put $V=\log(w_0/w_1)$. We compare the projection processes
+of
+\[
+ \sqrt{h w_0}\,\mathcal P_n,\qquad
+ \sqrt{h w_1}\,\mathcal P_{n+D}
+ \quad\text{in }L^2(\nu)
+\]
+under inclusion, for every positive continuous field $h$ on $S$.
+Here $n,D$ are nonnegative integers.
+
+\begin{theorem}\label{thm:polypeak}
+Suppose that $S$ is an infinite compact subset of $\C$, or the
+closure of a nonempty bounded open set in $\C^d$. Inclusion for
+every field holds if and only if for each $x\in S$ some
+$p_x\in\mathcal P_D$ satisfies
+\begin{equation}\label{eq:polypeak}
+ |p_x(z)|^2\le e^{V(z)}\quad(z\in S),\qquad
+ p_x(x)=e^{V(x)/2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Multiplication by $e^{-V/2}p_x$ at field $h=1$ carries the lower
+space into the upper, preserves the value at $x$ and contracts
+moduli everywhere. Corollary~\ref{cor:compactfields} gives sufficiency.
+
+Conversely, fix $x$. For each $f\in\mathcal P_n$ the same corollary
+supplies $g\in\mathcal P_{n+D}$ with
+\[
+ |g|\le e^{V/2}|f|,\qquad g(x)=e^{V(x)/2}f(x).
+\]
+In one variable choose $f$ to be the product of $n$ distinct factors
+$z-a$ with $a\in S\setminus\{x\}$. Then $g=fp$ with $\deg p\le D$,
+and $p$ satisfies \eqref{eq:polypeak} away from the chosen roots.
+Repeat with pairwise disjoint sets of roots. At $D+1$ fixed distinct
+sites the resulting polynomials are eventually bounded, hence so are
+their coefficients by interpolation. A subsequential limit works at
+every site since each is omitted at most once.
+
+For the closure of an open set $G$ take
+$f(z)=\prod_{j=1}^n(z_1-a_j)$ with distinct $a_j\ne x_1$ in the
+first coordinate projection of $G$. On each hyperplane $z_1=a_j$
+the polynomial $g$ vanishes on a nonempty relatively open set,
+hence on the whole hyperplane. Thus all the factors divide $g$,
+and $g=fp$ with $\deg p\le D$. Now $G\setminus\{f=0\}$ is dense
+in $S$, so cancellation and continuity give \eqref{eq:polypeak}.
+\end{proof}
+
+The infinitude assumption matters in one variable. On $S=\{-1,0,1\}$
+with $n=D=1$ the upper process occupies every site. Yet if
+$V(0)>\max\{V(-1),V(1)\}$ no affine polynomial can satisfy
+\eqref{eq:polypeak} at zero, since its value there is the average
+of its endpoint values.
+
+\begin{corollary}\label{cor:radialgap}
+On $S=\{z\in\C^d\mid |z|\le R\}$, $R>0$, suppose $V(z)=v(|z|)$
+with $v$ convex and nondecreasing on $[0,R]$. Inclusion for every
+field holds exactly when
+\[
+ 2D\ge Rv'_-(R).
+\]
+An infinite left derivative rules out every finite gap.
+\end{corollary}
+\begin{proof}
+Take $p=p_{Re_1}$ from Theorem~\ref{thm:polypeak} and put
+$P(t)=p(te_1)$. Since $2\log|P(t)|\le v(t)$ for real $t$ near
+$R$ from the left, with equality at $R$, comparison of left
+difference quotients gives
+\[
+ v'_-(R)\le 2\Re\frac{P'(R)}{P(R)}.
+\]
+The reversed polynomial $Q(w)=w^D P(R/w)/P(R)$ has modulus at most
+one on the unit circle by radiality, hence throughout the disk.
+As $Q(1)=1$, taking the left derivative of $\Re Q$ at one gives
+\[
+ 0\le\Re Q'(1)=D-R\Re\frac{P'(R)}{P(R)}.
+\]
+
+Conversely, if $D=0$ the stated bound forces $v$ constant,
+so we may take $p_x=e^{v(0)/2}$.
+For $D>0$ write $x=ru$ with $|u|=1$. Choose the supporting slope
+$a=v'_-(r)$ for $r>0$ and $a=0$ at zero. Since $0\le ar\le 2D$,
+the polynomial
+\[
+ p_x(z)=e^{v(r)/2}
+ \left(1-\frac{ar}{2D}+\frac{a\langle z,u\rangle}{2D}\right)^D,
+ \qquad \langle z,u\rangle=\sum_j z_j\bar u_j,
+\]
+has the desired contact. The modulus of the parenthesis is at most
+$1+a(|z|-r)/(2D)\le\exp((v(|z|)-v(r))/(2D))$ by the supporting
+line inequality. This proves \eqref{eq:polypeak}.
+\end{proof}
+
+For $\delta>0$ the least admissible gaps on the closed ball are
+\[
+\begin{array}{c|c}
+ V(z)&D_{\min}\\ \hline
+ \delta |z|^2 & \lceil\delta R^2\rceil \\[2pt]
+ -\delta\log(1-|z|^2)\quad(R<1)&
+ \left\lceil\delta R^2/(1-R^2)\right\rceil
+\end{array}
+\]
+in every dimension. The number of added points is the rank difference
+$\binom{n+D+d}{d}-\binom{n+d}{d}$, which equals $D$ in one variable.
+The geometry of the support matters even for the Gaussian example.
+On the boundary sphere alone the weights are proportional, so
+degree gap zero suffices.
+
+
+\subsection{Balanced sets and the projective line}\label{sec:phase}
+
+The disk argument needs only the complex line through the point
+of contact. This allows the support to have empty interior.
+Call $S$ balanced if $tx\in S$ whenever $x\in S$ and $t\in\C$
+with $|t|\le1$.
+
+\begin{proposition}\label{prop:balancedgap}
+Let $S$ be balanced and compact. Suppose $V$ is the restriction
+of a finite convex function on $\C^d$ invariant under multiplication
+by unit scalars. Inclusion for every field holds exactly when
+\[
+ \sup_{x\in S} b(x)\le 2D,\qquad
+ b(x)=\lim_{t\uparrow1}\frac{V(x)-V(tx)}{1-t}.
+\]
+In particular for $V(z)=z^*Az$ with $A$ positive semidefinite
+the least gap is $\lceil\max_S V\rceil$.
+\end{proposition}
+\begin{proof}
+Fix $x\ne0$ in $S$ and choose a complex linear form $\ell$
+with $\ell(x)=1$. Apply Corollary~\ref{cor:compactfields} to
+$\sqrt{w_0}\,\ell^n$ at $x$. Removing $\sqrt{w_1}$ from the
+interpolant and restricting to $tx$ gives a polynomial $G$ of
+degree at most $n+D$ with
+\[
+ |G(t)|\le |t|^n e^{V(tx)/2}\quad (|t|\le1),\qquad G(1)=e^{V(x)/2}.
+\]
+Thus $P(t)=G(t)/t^n$ extends to a polynomial of degree at most $D$.
+As in Corollary~\ref{cor:radialgap}, contact from the left and
+the disk bound on $t^D P(1/t)/P(1)$ give
+$b(x)\le 2\Re(P'(1)/P(1))\le 2D$. Also $b(0)=0$.
+
+Conversely, still writing $V$ for the convex extension, at each
+$x$ choose a supporting real linear functional
+$\Re L$ for $V$ with $L$ complex linear and $\Re L(x)=b(x)$.
+Indeed, take supports at $tx$ as $t\uparrow1$. Their slopes on
+$x$ lie between the left derivative at $t$ of $s\mapsto V(sx)$
+and the secant slope from $t$ to $1$, both tending to $b(x)$.
+The functionals are bounded by testing at unit coordinate steps
+of either sign in real coordinates, so a subsequential limit works.
+Rotating $z$ in the supporting inequality gives
+\[
+ |L(z)|\le V(z)-V(x)+b(x).
+\]
+At $z=x$ this implies $L(x)=b(x)\ge0$. If $D>0$ take
+\[
+ p_x(z)=e^{V(x)/2}\left(1+\frac{L(z)-b(x)}{2D}\right)^D .
+\]
+Since $b(x)\le2D$, the modulus inside the power is at most
+$1+(V(z)-V(x))/(2D)$. Thus \eqref{eq:polypeak} holds and
+multiplication gives inclusion. For $D=0$ the supporting inequality
+forces $V$ constant on $S$.
+\end{proof}
+
+On the affine chart of $\C P^1$, evaluating homogeneous forms of
+degree $n$ on $(z,1)/\sqrt{1+|z|^2}$ gives
+$(1+|z|^2)^{-n/2}\mathcal P_n$. Comparing degrees $n$ and $n+D$
+and absorbing the common weight into the measure gives the case
+$\alpha=D$ below. Growth at infinity imposes an arithmetic
+restriction when the weight exponent varies independently.
+\begin{proposition}\label{prop:integergap}
+For $\alpha\in\R$, the projection laws of
+$\mathcal P_n$ and $(1+|z|^2)^{-\alpha/2}\mathcal P_{n+D}$
+admit inclusion for every probability measure on a finite subset of
+$\C$ with at least $n+D+1$ support points exactly when
+$\alpha\in\{0,\ldots,D\}$.
+\end{proposition}
+\begin{proof}
+For these integers the polynomial
+$(1+z\bar x)^\alpha/(1+|x|^2)^{\alpha/2}$ gives contact by
+Cauchy--Schwarz, so Theorem~\ref{thm:fields} applies.
+
+Conversely fix $x\ne0$ and interpolate $z^n$ by that theorem on
+increasing finite sets containing $x$ and $n+D+1$ fixed distinct
+nodes, with dense union in $\C$. The fixed nodes bound the
+coefficients of the upper polynomials uniformly in $x$ and the set.
+Passing to a subsequential limit and using continuity gives
+\[
+ |G_x(z)|\le |z|^n(1+|z|^2)^{\alpha/2}\quad(z\in\C)
+\]
+with equality at $x$. Again $G_x=z^n P_x$ with $\deg P_x\le D$.
+Growth at infinity forces $\deg P_x\le\alpha$, hence $\alpha\ge0$.
+If $m=\min(D,\lfloor\alpha\rfloor)<\alpha$, the uniform coefficient
+bounds give $|P_x(x)|=O(|x|^m)$ as $|x|\to\infty$, contradicting
+contact.
+\end{proof}
+
+
+\section{Growth on projective space and on the circle}\label{sec:sphere}
+
+The spherical ensemble changes its planar weight at every step.
+On the sphere one can keep the measure fixed and change the degree
+of a homogeneous polynomial instead. A linear form then raises the
+degree while preserving evaluation at a chosen point and shrinking
+it everywhere else.
+
+Let $d\ge1$ and choose measurable unit lifts $s_x\in\C^{d+1}$ of
+$x\in\C P^d$. Write $H_b$ for the homogeneous forms of degree $b$
+evaluated on these lifts, of dimension $N_b=\binom{b+d}{d}$.
+Changing phases has no effect on the projection law or the diagonal
+kernel. Let $\mu$ be a finite positive Borel measure.
+
+\begin{theorem}\label{thm:projective}
+Suppose no nonzero form of degree $b$ vanishes $\mu$-almost everywhere.
+For each $0\le a<b$, the projections onto $H_a,H_b$ in $L^2(\mu)$
+admit the inclusion coupling of Theorem~\ref{thm:race} in both
+sampling directions. If $\mu$ is nonzero and absolutely continuous
+with respect to invariant volume, every $N_a$-subset of almost every
+upper sample has positive conditional probability of being retained.
+\end{theorem}
+
+\begin{proof}
+After any common hits let $U,V$ be the spaces of forms of degrees
+$a,b$ vanishing at the hits. For $x\in\C P^d$ put
+\[
+ \ell_x(s)=s_x^*s,\qquad M_x f=\ell_x^{\,b-a} f .
+\]
+Then $M_x U\subseteq V$ and $(M_x f)(s_x)=f(s_x)$. On finite
+supports this already gives the interpolation in
+Theorem~\ref{thm:fields}. For the clocks we need a strict estimate.
+
+Let $\nu$ be any current measure for which the squared norm on $V$
+is positive definite. So is the norm on $U$, since multiplication by
+a nonzero form is injective on polynomials. For $0\ne f\in U$,
+\[
+ \norm{M_x f}_{L^2(\nu)}^2<\norm f_{L^2(\nu)}^2 .
+\]
+Indeed $|\ell_x(s_y)|<1$ for $y\ne x$. Equality would concentrate
+$|f|^2\nu$ at $x$, and multiplying $f$ by the $(b-a)$th power
+of a nonzero linear form vanishing there would contradict positive
+definiteness on $V$. By compactness of the unit sphere in $U$ and
+of projective space, the ratio is at most some $\rho<1$, uniformly
+in $x,f$. Here the modulus of the multiplier is jointly continuous
+regardless of phases. Taking evaluation suprema gives $p\le\rho q$.
+
+In particular this argument applies at a finite limiting measure of
+the decreasing flow whenever the upper Gram determinant stays
+positive. In that case the flow continues, since small changes in
+total variation change both squared norms by uniformly small relative
+errors, and hence change $p/q$ by a uniformly Lipschitz bound wherever
+$q>0$. The zero set of $q$ depends only on $V$. Thus the only possible
+finite obstruction is collapse of the upper determinant, as allowed
+in Theorem~\ref{thm:race}.
+
+Under absolute continuity, successive evaluations of either degree
+are almost surely linearly independent up to its dimension. Indeed,
+given fewer independent evaluations, a nonzero form annihilated by
+them has a zero set of volume zero in affine charts. Apply this argument
+under product measure to each subtuple, then use the upper density.
+Thus any prescribed order of $N_a$ hits has strictly positive rates
+at the prescribed points and positive probability on short waiting
+intervals.
+\end{proof}
+
+In particular one may glue consecutive transitions to obtain an
+increasing chain at all degrees for invariant volume, also after
+restricting it to any measurable set of positive volume.
+
+\subsection{The projective line}
+For $s_x=(a_x,b_x)$ identify $\C P^1$ with the unit sphere in $\R^3$
+by $x=(2\Re(a_x\bar b_x),2\Im(a_x\bar b_x),|a_x|^2-|b_x|^2)$.
+Then
+\[
+ D(x,y)=|a_x b_y-b_x a_y|^2
+       =1-|\ell_x(s_y)|^2=\tfrac14\norm{x-y}^2 .
+\]
+\par
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.03,>=Latex]
+\draw[gray] (0,0) circle (1.35);
+\coordinate (N) at (0,1.35);
+\coordinate (P) at (15:1.35);
+\coordinate (S) at (0,-1.35);
+\draw[gray,densely dashed] (N)--(S) (0,0)--(P);
+\draw[lake,very thick] (P)--node[above right,black]{$2\sin(\theta/2)$} (N);
+\draw[rust,very thick] (P)--node[below right,black]{$2\cos(\theta/2)$} (S);
+\draw[gray] (90:.44) arc (90:15:.44);
+\node at (54:.69) {$\theta$};
+\foreach \p/\q/\z in {N/above/x,P/right/y,S/below/-x}{\fill (\p) circle (1.5pt) node[\q] {$\z$};}
+\begin{scope}[xshift=4.5cm,yshift=-1cm]
+\draw[->] (0,0)--(4.1,0) node[right] {$\theta$};
+\draw[->] (0,0)--(0,2.5);
+\draw[gray,dotted] (0,2)--(3.6,2)--(3.6,0);
+\draw[lake,very thick,domain=0:3.6,samples=81] plot (\x,{1-cos(50*\x)});
+\draw[rust,very thick,domain=0:3.6,samples=81] plot (\x,{1+cos(50*\x)});
+\node[below] at (0,0) {$0$};
+\node[below] at (1.8,0) {$\pi/2$};
+\node[below] at (3.6,0) {$\pi$};
+\node[left] at (0,2) {$1$};
+\node[above,lake] at (3.3,2.05) {$D(x,y)$};
+\node[above,rust] at (.8,2.05) {$|\ell_x(s_y)|^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The triangle with diameter $[x,-x]$ is right angled at $y$. The squared lengths of its legs, divided by four, are exactly the weight gained by pinning a point at $x$ and the squared multiplier used to raise the degree at $x$. They add up to one.}\label{fig:chord}
+\end{figure}
+\par
+For degree $r-1$ the monomial evaluation determinant is
+\[
+ \det[a_{x_i}^{r-1-j}b_{x_i}^{j}]_{1\le i\le r,\ 0\le j<r}
+ =\prod_{i<l}(a_{x_i}b_{x_l}-b_{x_i}a_{x_l}).
+\]
+This follows from the Vandermonde identity in $b/a$ followed by continuity. Thus the
+randomly ordered law has density $Z_r(\mu)^{-1}\prod_{i<l}D(x_i,x_l)$
+against $\mu^r$. For uniform probability $\sigma$ this is the
+spherical ensemble of \cite[\S3.8]{lyons}. The relative phase is
+uniform and independent of $|b|^2$, itself uniform on $[0,1]$.
+In the chart $z=a/b$ this gives $\dd\sigma=\dd A(z)/(\pi(1+|z|^2)^2)$,
+where $A$ is planar area. Each pair contributes
+$|z_i-z_l|^2/((1+|z_i|^2)(1+|z_l|^2))$, explaining the planar
+weight $(1+|z|^2)^{-r-1}$. Integrating the monomials on the sphere
+gives orthogonality and
+\[
+ Z_r(\sigma)=r!\prod_{j=0}^{r-1}\frac{j!(r-1-j)!}{r!},
+ \qquad \frac{Z_{n+1}(\sigma)}{Z_n(\sigma)}
+       =\frac{n!}{(n+1)^n}.
+\]
+By rotational invariance the intensity is $r\sigma$. In any coupling
+growing by one point the new point therefore has marginal $\sigma$.
+
+\begin{theorem}\label{thm:sphere}
+For $n\ge1$ and $\mu$ supported on at least $n+1$ distinct points
+of the projective line, every deletion in the race from size $n+1$
+to size $n$ has conditional probability bounded below by a positive
+constant depending only on $n,\mu$. For $\mu=\sigma$ one may take
+\[
+ c_n=n!\left(\frac{e^{-n-1}}{8n(n+1)}\right)^n .
+\]
+\end{theorem}
+\begin{proof}
+The support assumption ensures full rank by Vandermonde, so
+Theorem~\ref{thm:projective} applies.
+At remaining sizes $k,k+1$, use the full spaces $H_{k-1},H_k$
+with the current base $\nu$. Write $A_j$ for the degree-$j$
+diagonal kernel against $\nu$. Run
+\[
+ v=\frac{A_{k-1}}{A_k-A_{k-1}},\qquad
+ \partial_t\nu=-v\nu .
+\]
+The upper clocks have rates $v$, the lower ones $1+v$. At a hit
+$x$ replace $\nu$ by $D(x,\cdot)\nu$ and decrease $k$ by one.
+Indeed the hit contributes exactly this factor to each remaining
+variable in the density. Equivalently both spaces vanishing at $x$
+have the common factor $a_x b-b_x a$. Moving its squared modulus
+into the base preserves the rate ratio away from $x$ and gives $x$
+zero mass. At $k=0$ the insertion draws the last point from the
+normalized current base.
+
+At zero waiting times, after $n-k$ hits the base still has at least
+$k+1$ support points, even allowing repeated hits. Both kernels are
+therefore continuous in the evaluation point and the history by
+Gram inversion, and $A_k>A_{k-1}>0$ by the multiplier argument.
+On this compact family, $v$ is bounded above and away from zero.
+These bounds, slightly relaxed, persist for all sufficiently short
+waiting times, uniformly over histories. Indeed the hit updates are
+continuous in total variation and the local flows depend continuously
+on initial data, so induction over the finitely many stages and
+compactness give a common time interval. Thus each prescribed order
+of hits has probability bounded away from zero.
+
+For the explicit estimate write $\nu=w|h|^2\sigma$, with $h$ the
+product of the $n-k$ linear factors from the hits and $w$ the
+accumulated survival weight. While $1/2\le w\le1$, one has
+\[
+ \tfrac12 e^{-n}\le v\le 2(n+1).
+\]
+Indeed $A_{k-1}\ge1$ by testing $\ell_x^{k-1}$. Normalize any
+nonzero $g\in H_k$ to a product of $k$ unit linear forms by
+factorization. Then $|g|\le1$ and
+$\int\log |hg|^2\dd\sigma=-n$, since each squared factor is uniform
+on $[0,1]$. Jensen gives $A_k\le2e^n$. For the other bound, every
+$F\in H_{n-1}$ satisfies
+\[
+ \int D(x,y)|F(s_y)|^2\dd\sigma(y)
+ \ge\frac1{n+1}\int |F|^2\dd\sigma .
+\]
+Rotate $x$ to $(1,0)$ in homogeneous coordinates. Multiplication by
+$b$ scales the squared monomial norms by $(j+1)/(n+1)$. Applying
+the inequality to $F=hf$ shows that multiplying $f\in H_{k-1}$ by
+$\ell_x$ removes at least $1/(2(n+1))$ of its squared $\nu$-norm.
+The evaluation quotient gives the asserted upper bound on $v$.
+
+Take each wait at most $\tau=1/(4n(n+1))$. The bounds persist by
+continuity since $w\ge e^{-2(n+1)n\tau}>1/2$ up to any first exit.
+The probability of the designated next upper hit within $\tau$ is
+at least $\tau e^{-n}e^{-2(n+1)^2\tau}/2\ge\tau e^{-n-1}/2$.
+Multiply over stages and sum the $n!$ disjoint orders leaving the
+designated deletion.
+\end{proof}
+
+\subsection{Orthogonal polynomials on the unit circle}
+On the equator take $s_z=(1,z)/\sqrt2$. Then
+$D(z,t)=|z-t|^2/4$, so Theorem~\ref{thm:sphere} applies to every
+finite circle measure with at least $n+1$ support points, including
+atomic measures. The clock denominator is
+$A_k-A_{k-1}=|\Phi_k|^2/\norm{\Phi_k}_{L^2(\nu)}^2$ for the monic
+orthogonal polynomial $\Phi_k$. Its positivity can be seen directly.
+For a root $a$, put $g(z)=\Phi_k(z)/(z-a)$. Orthogonality gives
+$a=\int z|g|^2\dd\nu/\int|g|^2\dd\nu$. The barycenter involves at
+least two distinct points, so $|a|<1$.
+
+\begin{example}
+For normalized Haar measure $\lambda$ a different rule has a closed
+form at size three. Given a $\mathrm{CUE}_3$ triple $x,y,z$, put
+$c=\Re(x\bar y)$, $u=\Re(x\bar z)$ and $v=\Re(y\bar z)$. Delete
+$z$ with probability
+\[
+ 30\,p_z=10-6c+3(u+v)+4uv-2c(u+v).
+\]
+The cyclic probabilities sum to one. With $s=u+v$ the bound
+$(u-v)^2\le2(1-c)$ gives
+$30p_z\ge4+s+s^2+(1-c)(4+2s)\ge15/4$.
+Thus $p_z\ge1/8$. Put $F=|x-z|^2|y-z|^2$. Taking constant Fourier coefficients in
+$z$ gives
+\[
+ \int F(1,s,uv)\dd\lambda(z)
+ =\big(4+2c,-4(1+c),\tfrac12+2c+c^2\big).
+\]
+Thus $\int Fp_z\dd\lambda(z)=1$. Since $3/3!=1/2!$, the retained
+pair has law $\mathrm{CUE}_2$ and reverse insertion density is $Fp_z$
+against $\lambda$. From size two one can delete uniformly, with
+reverse density $|x-z|^2/2$.
+\end{example}
+
+
+\subsection{Uniform bounds in the two directions}
+A short wait controls the law of all added points, even when the
+prescribed lower points are nearly dependent as evaluations.
+Such near dependence can rule out a uniform bound for retention.
+
+\begin{proposition}\label{prop:projective-limit}
+Take invariant probability $\mu$ on $\C P^d$, $0\le a<b$, and put
+$n=N_a$, $m=N_b$. Write $X,Y$ for the lower and upper samples.
+In the coupling of Theorem~\ref{thm:projective}, for almost every $X$,
+\[
+ \Pb(Y\setminus X\in\cdot\mid X)\ge c\,\Pb^{V_X}_\mu,
+ \qquad V_X=\{g\in H_b\mid g|_X=0\},
+\]
+where the right side is a positive constant times the upper reduced
+Palm law at $X$. Conversely, an inclusion coupling satisfying
+\[
+ \Pb(X=S\mid Y)\ge c'>0
+ \quad\text{for every $n$-subset $S$ of almost every $Y$}
+\]
+exists exactly when $a=0$ or $d=1$. The constants may depend on
+$a,b,d$.
+\end{proposition}
+
+\begin{proof}
+By the compactness argument in Theorem~\ref{thm:projective} for the
+full spaces, some $\delta>0$ satisfies
+\[
+ \int (1-|\ell_x|^{2(b-a)})|f|^2\dd\mu
+ \ge\delta\norm f_{L^2(\mu)}^2
+ \qquad(x\in\C P^d,\ f\in H_a).
+\]
+For the accumulated survival weight $1/2\le w\le1$ the same inequality
+holds with $w\mu$ and $\delta/2$. This covers every pinned subspace,
+so $p\le(1-\delta/2)q$ and $0\le v\le B=2/\delta$.
+Take $\tau=(\log 2)/(2nB)$. Throughout waits of length at most
+$\tau$ each, $w\ge e^{-Bn\tau}>1/2$ by continuation.
+Each lower rate is at least one, so conditionally on $X$ all waits
+meet this bound with probability at least $(1-e^{-\tau})^n$.
+By repeated pinning in \eqref{eq:pin} the reduced Palm law is
+$\Pb^{V_X}_\mu$. The terminal draw reweights it by the product of
+$w$ over the $m-n$ new points, divided by its expectation.
+This gives $c=2^{-(m-n)}(1-e^{-\tau})^n$.
+
+For $a=0$ keep a uniformly chosen point by invariance.
+For $d=1$ compose the consecutive deletions of
+Theorem~\ref{thm:sphere}. Any fixed order of deleting the complement
+has probability at least the product of their lower bounds.
+
+Suppose $d\ge2$, $a\ge1$. Let $R_j$ be the density of ordered
+distinct $n$-tuples counted in the degree-$j$ sample, against
+$\mu^n$. By \eqref{detlaw} it is the Gram determinant of the $n$
+evaluation rows in an orthonormal basis, as follows by expanding
+along those rows and integrating the others by orthogonality.
+Counting such tuples conditionally on $Y$ gives $R_a\ge c'R_b$
+almost everywhere, hence everywhere by continuity and full support.
+
+In an affine chart consider the graph $y=x^a$ in two coordinates,
+leaving the others free. Up to nonzero row factors, degree-$j$
+evaluations are those of polynomials of total degree at most $j$.
+Division in $y$ shows that the kernel of restriction consists of
+multiples of $y-x^a$, with quotient of degree at most $j-a$.
+Counting monomials gives restriction dimension $N_j-N_{j-a}$
+for $j\ge a$. This equals $n-1$ at $a$ and increases strictly since
+$N_{j+1}-N_j=\binom{j+d}{d-1}$ increases strictly.
+Thus one can choose $n$ independent degree-$b$ evaluations on the
+graph, since evaluations span the dual of the restriction space.
+There $R_a=0<R_b$, a contradiction.
+\end{proof}
+
+
+\section{Changing the weight of a Bergman process}\label{sec:bergman}
+
+Lyons asks whether increasing the intensity in two families on the
+plane and disk can be achieved by adding points \cite[\S3.8]{lyons}.
+Both comparisons survive arbitrary common changes of weight.
+We characterize this stronger property on every domain
+$\Omega\subseteq\C^d$.
+
+Put $\dd\lambda=\pi^{-d}\dd\mathrm{vol}_{2d}$. For any positive
+continuous $w$ on $\Omega$ let $K_w$ reproduce
+$A^2_w=\mathcal O(\Omega)\cap L^2(w\dd\lambda)$ and write
+$\mathcal B_w$ for its projection process. Relative to $\lambda$
+the kernel is
+\[
+ L_w(z,u)=\sqrt{w(z)}\,K_w(z,u)\sqrt{w(u)} .
+\]
+The submean inequality bounds evaluations uniformly on compact sets
+by the norm, since $w$ has a positive lower bound on slightly larger
+compact neighborhoods. Thus $A^2_w$ is closed and the projection
+is locally trace class. Indeed the sum of the squared moduli of
+an orthonormal basis is $K_w(z,z)$, locally integrable against
+$w\dd\lambda$. The zero space gives the empty process.
+
+\begin{theorem}[Holomorphic supports]\label{thm:bergman}
+For positive continuous weights $w_0,w_1$ put $R=w_0/w_1$ and
+$V=\log R$. The following are equivalent.
+\begin{enumerate}
+\item For every positive continuous $a$ on $\Omega$ the processes
+$\mathcal B_{aw_0},\mathcal B_{aw_1}$ admit a coupling with the first
+configuration contained in the second.
+\item For every such $a$ and every $x\in\Omega$ we have
+$L_{aw_0}(x,x)\le L_{aw_1}(x,x)$.
+\item For each $x\in\Omega$ there exists $h_x\in\mathcal O(\Omega)$
+such that
+\begin{equation}\label{eq:holsupport}
+ e^{-V(z)/2}|h_x(z)|\le 1\quad(z\in\Omega),\qquad
+ h_x(x)=e^{V(x)/2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular, if $\Omega$ and $V$ are convex in real coordinates,
+a supporting affine function $V(x)+2\Re\ell_x(z-x)$ with $\ell_x$
+complex linear gives $h_x(z)=\exp(V(x)/2+\ell_x(z-x))$.
+Another case is $V=|F|^2$ for a holomorphic map $F$ to $\C^k$.
+With $\langle z,u\rangle=\sum_j z_j\bar u_j$ take
+\[
+ h_x(z)=\exp\big(\langle F(z),F(x)\rangle-|F(x)|^2/2\big).
+\]
+For instance $|z_1^2-1|^2$ fails convexity on the real segment
+$[-1,1]$ in the first coordinate.
+
+\subsection{Recovering a support from intensities}
+\begin{proof}[Proof of the first two implications]
+Inclusion orders the intensity densities everywhere by continuity.
+Assume the second assertion and fix $x$. Put
+$\rho=e^{-|z|^2}/(1+R)$ and take $q=b\rho+\psi$ with $b>0$
+and $\psi\in C_c^+(\Omega)$. The field $a=q/w_1$ gives
+\[
+ K_q(x,x)\ge R(x) K_{qR}(x,x)\ge
+ \frac{R(x)}{\int_\Omega qR\dd\lambda},
+\]
+using the constant function in the second inequality. Scaling the
+extremizer for $K_q(x,x)$ therefore gives $h\in\mathcal O(\Omega)$
+with $h(x)=\sqrt{R(x)}$ and
+\[
+ I_q(h):=\int_\Omega q(|h|^2-R)\dd\lambda\le0.
+\]
+
+We need the same $h$ for all tests. For $\psi_0=\rho$ and finitely
+many $\psi_1,\ldots,\psi_m\in C_c^+(\Omega)$ consider all vectors
+$t\in\R^{m+1}$ with $I_{\psi_j}(h)\le t_j$ simultaneously for some
+holomorphic $h$ with this prescribed value. This nonempty set is
+convex by convexity of squared modulus. It is closed since a bound
+on $t_0$ bounds $\int\rho|h|^2\dd\lambda$, allowing passage to a
+locally uniform subsequential limit by Montel's theorem and then
+Fatou's lemma. If zero lay outside, strict separation would give
+$\sum_j b_j t_j\ge c>0$ throughout the set, with $b_j\ge0$ by
+upward closure. We may increase $b_0$ slightly while retaining a
+positive gap since $t_0\ge-\int\rho R\dd\lambda$. This contradicts
+the preceding bound for $q=\sum_j b_j\psi_j$.
+
+Thus the constraints $I_{\psi_j}(h)\le0$ hold simultaneously for
+some $h$. The family with the prescribed value and $I_\rho(h)\le0$
+is compact for local uniform convergence by the same argument.
+The finite intersection property gives one $h$ with $I_\psi(h)\le0$
+for every $\psi\in C_c^+(\Omega)$, forcing $|h|^2\le R$ everywhere.
+\end{proof}
+
+\subsection{Finite-dimensional approximation with exact contact}
+Assume \eqref{eq:holsupport}. Absorb the common factor into both
+weights. Fix a domain $D\Subset\Omega$, write $S=\overline D$ and
+put $w_{1,\epsilon}=w_1 e^{-\epsilon|z|^2}$,
+$V_\epsilon=V+\epsilon|z|^2$ for $\epsilon>0$.
+
+\begin{lemma}\label{lem:bergpeak}
+There is a finite-dimensional $E\subset\mathcal O(\Omega)$ containing
+$1$ such that for every $x\in S$ some $p_x\in E$ satisfies
+\eqref{eq:holsupport} on $S$ with $V_\epsilon$ in place of $V$.
+\end{lemma}
+\begin{proof}
+For $x\in S$ set
+\[
+ g_x(z)=h_x(z)\exp\big(\epsilon\langle z,x\rangle
+                   -\epsilon|x|^2/2\big).
+\]
+Then $g_x(x)=e^{V_\epsilon(x)/2}$ and
+$e^{-V_\epsilon(z)/2}|g_x(z)|\le e^{-\epsilon|z-x|^2/2}$.
+Choose a closed $r$-neighborhood of $S$ compactly contained in
+$\Omega$. By Montel's theorem and Cauchy estimates the locally
+bounded family $\{g_x\}$ admits a finite $\delta$-net drawn from
+itself in the $C^2$ norm on that neighborhood.
+Let $E$ span the net functions and all complex affine functions.
+For a net representative $u$ approximating $g_x$, put $s=g_x-u$ and
+\[
+ p_x(z)=u(z)+s(x)+\mathrm{d}s(x)[z-x].
+\]
+Then $|p_x(z)-g_x(z)|\le C\delta|z-x|^2$ on $S$, by Taylor's
+formula along the segment for $|z-x|<r$ and the uniform bounds on
+$s,\mathrm{d}s$ otherwise. On $[0,\operatorname{diam}(S)^2]$ we
+have $1-e^{-\epsilon t/2}\ge c t$ for some $c>0$. Taking
+$C\delta\max_S e^{-V_\epsilon/2}\le c$ proves the claim.
+\end{proof}
+
+\subsection{Limits of the projection laws}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:bergman}]
+Choose increasing finite-dimensional $F_n$ with dense union in
+the unweighted Bergman space of $D$. Write $EF_n$ for the span
+of products. Since $1\in E$ and every member of $E$ is bounded on
+$D$, we have $F_n\subseteq EF_n\subseteq A^2(D)$. Both unions are
+dense for either weight by norm equivalence on $D$. Compare
+\[
+ U_n=\sqrt{w_0}\,F_n,\qquad W_n=\sqrt{w_{1,\epsilon}}\,EF_n .
+\]
+Multiplication by $e^{-V_\epsilon/2}p_x$ maps $U_n$ into $W_n$,
+preserves the value at $x$ and contracts absolute values everywhere.
+
+To apply Corollary~\ref{cor:compactfields}, exhaust $D$ from
+within by increasing finite unions of closed balls of positive radius.
+On each union normalized volume has full support and restriction
+preserves ranks by holomorphic uniqueness. The two restricted
+projection laws admit inclusion. Each is the original finite-rank
+law conditioned on all points lying in the union, by the squared
+determinant density. Thus they converge in total variation to the
+laws on $D$. No approximation by global holomorphic functions is needed.
+
+Now let $n\to\infty$, then $\epsilon\downarrow0$, then exhaust
+$\Omega$ by domains $D$. In each step the diagonal kernel values
+relative to weighted volume converge by their characterization as
+the suprema of $|f(z)|^2$ over the corresponding unit balls.
+First use density, then uniform convergence of
+$w_{1,\epsilon}/w_1$ to one on $D$. Finally, under exhaustion
+the suprema decrease by restriction, staying above the supremum
+on $\Omega$. Extremizers have a locally uniformly convergent
+subsequence by the submean inequality and Montel's theorem. Its
+limit has norm at most one by integration on each smaller domain
+and realizes the limiting value.
+
+In each step the local bounds and Cauchy--Schwarz give a normal
+family of kernels in $(z,\bar u)$. The diagonal determines every
+Taylor coefficient at $(z_0,\bar z_0)$ by comparing powers of
+$z-z_0$ and $\overline{z-z_0}$. Thus the kernels converge locally
+uniformly, also after including the weight factors in $L_w$.
+For $f\in C_c^+$ supported on $A$, expanding the product over points
+gives the Laplace functional
+\[
+ \sum_{k\ge0}\frac{1}{k!}\int_{A^k}
+ \det[L(z_i,z_j)]_{i,j=1}^k
+ \prod_{i=1}^k(e^{-f(z_i)}-1)\dd\lambda^k(z).
+\]
+A common bound $M$ on the diagonals over $A$ bounds the absolute
+series by $\exp(M\lambda(A))$ by Hadamard's inequality. Hence
+the laws converge weakly for the vague topology. During exhaustion
+$D_j\uparrow\Omega$ with $D_{j-1}\Subset D_j$, first restrict both
+configurations to $\overline{D_{j-1}}$ and extend by zero to $\Omega$.
+This ensures local finiteness and leaves each fixed test unchanged
+eventually. At every passage to the limit tight marginals give tight
+joint laws. A subsequential joint limit preserves inclusion since
+order is closed under testing against all nonnegative continuous
+compactly supported functions.
+\end{proof}
+
+\subsection{Why plurisubharmonicity is insufficient}
+Condition \eqref{eq:holsupport} implies plurisubharmonicity of $V$
+by applying the submean inequality to $\log|h_x|^2$ on complex lines
+through $x$. On $\C$ take
+\[
+ w_0=(1+|z|^2)^{-5/4},\qquad w_1=(1+|z|^2)^{-7/4}.
+\]
+Then $V=\tfrac12\log(1+|z|^2)$ is smooth and strictly subharmonic.
+Yet $|h(z)|\le(1+|z|^2)^{1/4}$ forces $h$ constant by Cauchy
+estimates, precluding contact off zero. In fact angular orthogonality
+shows that for $(1+|z|^2)^{-p}$ with $1<p<2$ only constants are
+square integrable among entire functions, and $1$ has squared norm
+$1/(p-1)$. Thus
+\[
+ \frac{L_{w_1}(z,z)}{L_{w_0}(z,z)}
+ =\frac{3}{\sqrt{1+|z|^2}}<1\qquad (|z|>\sqrt8).
+\]
+The strict reversal at $z=3$ persists on sufficiently large disks by
+exhaustion. It also persists on $\C$ after multiplying both weights
+by $e^{-\epsilon|z|^2}$ for small $\epsilon>0$. Indeed as $\epsilon$
+decreases to zero the diagonal suprema decrease to the original ones
+by the same extremizer argument. Both examples have infinite rank
+since all polynomials now belong to both spaces.
+
+\subsection{All intensities at once}
+\begin{corollary}\label{cor:fockball}
+For either row below the processes admit a single increasing coupling
+over all $\alpha>0$, right-continuous on compact sets.
+\[
+\begin{array}{ccl}
+ \text{Domain}&w_\alpha(z)& K_{w_\alpha}(z,u)\\[2pt]
+ \C^d &e^{-\alpha|z|^2}&\alpha^d e^{\alpha\langle z,u\rangle}\\[2pt]
+ |z|<1 &(1-|z|^2)^{\alpha-1}&
+ \dfrac{\Gamma(\alpha+d)}{\Gamma(\alpha)}
+ (1-\langle z,u\rangle)^{-\alpha-d}
+\end{array}
+\]
+The coupling conclusion persists after multiplying every weight
+in a row by the same positive continuous function.
+\end{corollary}
+\begin{proof}
+For a multi-index $a$ the squared monomial norms are
+$a!/\alpha^{|a|+d}$ and $a!\Gamma(\alpha)/\Gamma(|a|+d+\alpha)$
+by integrating in the squared coordinate radii, using the simplex
+beta integral in the second case. On smaller concentric balls
+Taylor series converge uniformly and the monomials
+are orthogonal. Letting the radius increase and using monotone
+convergence gives Parseval's identity on the full domain, so summing
+the monomial expansions yields the displayed kernels.
+For $\beta>\alpha$ the log ratios are $(\beta-\alpha)|z|^2$ and
+$-(\beta-\alpha)\log(1-|z|^2)$, both convex. Thus
+Theorem~\ref{thm:bergman} gives pairwise inclusion.
+
+Even with a common factor, the laws are right-continuous in the
+parameter. For $\beta\downarrow\alpha$ inclusion orders the continuous
+intensity densities $L_{w_\beta}(z,z)\ge L_{w_\alpha}(z,z)$.
+The reverse bound on the limit superior follows by the extremizer
+argument above, since the weights converge uniformly on compact sets
+with a local positive lower bound. If an evaluation vanishes one can
+take the zero function. Kernel and law convergence follow as before.
+
+On any finite list of positive rational parameters glue successive
+pair couplings by disintegration. The set of joint laws on all
+positive rationals with prescribed marginals is compact by tightness
+and closedness. The closed order constraints have the finite
+intersection property, giving a simultaneous rational coupling
+$(X_q)$. Set $X_t^+=\bigcap_{q>t,\ q\in\mathbb Q} X_q$ for every
+$t>0$. On each compact set the intersection stabilizes along
+rationals decreasing to $t$, since all configurations in the sequence
+lie in the first, locally finite one. This gives right-continuous
+increasing paths, and right continuity in law identifies the
+marginal at every $t$.
+\end{proof}
+
+
+\subsection{Symmetries of the whole family}\label{sec:symmetry}
+A change of length scale in Fock space changes the intensity.
+Can one choose the coupling so that rescaling space and time together
+preserves its law?
+
+\begin{proposition}\label{prop:symmetry}
+For the weights displayed in Corollary~\ref{cor:fockball}, the
+increasing right-continuous couplings can be chosen as follows.
+On $\C^d$ we have
+\[
+ (X_t)_{t>0}\ \overset{\rm law}=\ (b+rU X_{r^2t})_{t>0}
+ \qquad(b\in\C^d,\ r>0,\ U\text{ unitary or antiunitary}).
+\]
+On the ball the joint law can be made invariant under a transitive
+subgroup of biholomorphic automorphisms. In the upper half-plane
+model of the disk this subgroup consists of $w\mapsto a w+s$,
+$a>0$, $s\in\R$.
+\end{proposition}
+
+\begin{proof}
+Work on the compact convex set of ordered rational couplings in the
+preceding proof. In the Fock case first allow only rational $r$.
+The displayed transformations preserve the marginals. Indeed under
+$z\mapsto b+rUz$ the weight $e^{-t|z|^2}$ pulls back, for unitary
+$U$, to $e^{-r^2t|z|^2}$ times the squared modulus of a nowhere
+vanishing holomorphic exponential. The Jacobian contributes a constant.
+Such factors leave the process unchanged since multiplication by
+the holomorphic factor identifies the weighted spaces isometrically,
+changing the normalized kernel only by phases cancelling in determinants.
+Conjugation conjugates the kernel and preserves its determinants.
+
+For the ball use coordinates
+\[
+ (z,w)=\left(\frac{u}{1-v},i\frac{1+v}{1-v}\right),
+ \qquad (u,v)\in\C^{d-1}\times\C,\quad |u|^2+|v|^2<1.
+\]
+The image is $H=\Im w-|z|^2>0$ and
+$H=(1-|u|^2-|v|^2)/|1-v|^2$. Thus the weight becomes $H^{t-1}$
+up to the same harmless factors, including the squared modulus of
+the complex Jacobian. Real powers use a holomorphic logarithm of
+$1-v$. The maps
+\[
+ T_{c,s}(z,w)=(z+c,w+s+2i\langle z,c\rangle+i|c|^2),
+ \qquad D_r(z,w)=(rz,r^2w)
+\]
+for $c\in\C^{d-1},s\in\R,r>0$ preserve $H$ or multiply it by
+$r^2$, respectively, with constant Jacobians. Together they act
+transitively since $T_{c,s}$ acts transitively at each height.
+
+First average a coupling over translations of norm at most $n$,
+or over $T_{c,s}$ with $|c|\le n$, $|s|\le n^2$, using normalized
+Lebesgue measure. Every weak limit point is translation invariant.
+Indeed left multiplication by a fixed translation preserves volume
+and changes a vanishing fraction of the averaging region. In the
+second case it shifts $c$ by a constant and $s$ by $O(n)$.
+Each fixed transformation acts continuously in the product vague
+topology, so the invariance passes to the limit.
+
+Dilations normalize translations. Average the resulting law over
+$|\log r|\le n$ uniformly in $\log r$ for the ball, and for Fock
+space uniformly over
+\[
+ r=\prod_{j=1}^n p_j^{k_j},\qquad k_j\in\mathbb Z,\quad |k_j|\le n,
+\]
+where $p_j$ are the successive primes. Multiplication by any fixed
+positive rational shifts finitely many exponents by fixed amounts.
+Thus again the relative boundary loss tends to zero and a limit
+point has both invariances. In Fock space finally average over the
+compact group of unitary and antiunitary maps with Haar probability.
+This preserves both invariances.
+
+Right intersections extend these identities to all times since
+they agree with the rational coordinates almost surely by inclusion
+and equality of marginals. Finally let rational scales decrease to
+any real $r>0$ in the Fock identity. Local stabilization from the
+right and continuity of spatial dilation give vague convergence
+at every fixed finite list of times.
+\end{proof}
+
+
+\section{Changing the exponent of the Vandermonde}\label{sec:beta}
+The squared determinant has entered every construction so far. Is the square necessary? There is a second answer on the real line, which includes the Gaussian orthogonal ensemble.
+
+Write $\mathcal L_{n,\beta}(\mu)$ for the unordered law given in uniform order by
+\[
+ \frac{1}{Z_{n,\beta}}\prod_{i<j}|x_i-x_j|^\beta\prod_{i=1}^n\mu(dx_i).
+\]
+We take $\beta>0$, a fixed probability measure $\mu$, and require all partition integrals under discussion to be finite and positive.
+
+\begin{theorem}\label{thm:beta}
+On $\R$ the laws $\mathcal L_{n,1}(\mu)$ increase by inclusion at every size. For the step from one to two points on $\R^d$, inclusion holds for every admissible $\mu$ exactly for $0<\beta\le2$. For each $\beta>2$ it fails even for standard Gaussian measure on $\R$.
+\end{theorem}
+
+\begin{proof}
+On an ordered real grid $x_1<\cdots<x_m$ with positive masses $w_i$ consider the matrix with columns
+\[
+ (1,x_i,\ldots,x_i^{r-1})^{\mathsf T},\quad 1\le i\le m,
+ \qquad e_r .
+\]
+Call the last site $\infty$. Every ordered maximal minor is a positive Vandermonde. Those using $\infty$ are exactly the Vandermondes of size $r-1$. Give each $r$-subset weight equal to its minor times the product of its site masses, with $w_\infty=1$.
+
+The generating polynomial of these minors is real stable by Purbhoo's theorem on the totally nonnegative Grassmannian \cite{purbhoo}. This gives pairwise negative correlations at all positive masses. Indeed after fixing all variables but two at positive values the remaining polynomial $A+Bs+Ct+Dst$ is stable by taking upper half-plane limits and using Hurwitz's theorem. Solving for the zero $t=-(A+Bs)/(C+Ds)$ gives $BC\ge AD$, exactly the correlation inequality. The constant or one-variable cases are immediate.
+
+Conditioning on the presence of $\infty$ gives the smaller law on the grid, and conditioning on its absence gives the larger one. Negative correlation with $\infty$ orders the other inclusion probabilities. After common present sites are pinned, the two remaining laws have the same changed masses
+\[
+ w_i\prod_{j\ \mathrm{pinned}}|x_i-x_j|.
+\]
+Common absent sites simply disappear. Lemma~\ref{lem:pivot} now gives inclusion. On a compact interval approximate $\mu$ by atomic measures. The Vandermonde densities are continuous and bounded, so the normalized tuple laws converge, and inclusion is closed. On the whole line use restrictions to growing intervals. The normalized restrictions converge in total variation, and tightness gives a limiting coupling. One can glue the successive couplings by disintegration.
+
+For the first step in $\R^d$, write $\widehat\mu(t)=\int e^{it\cdot x}\dd\mu(x)$. If $0<\beta<2$, then
+\[
+ |x-y|^\beta=c_{d,\beta}\int_{\R^d}
+ |e^{it\cdot x}-e^{it\cdot y}|^2 |t|^{-d-\beta}\dd t .
+\]
+Indeed the integral is finite by the quadratic bound at zero and boundedness at infinity. Rotation and scaling identify it up to a positive constant. By Tonelli the two-point law is a mixture of projections onto
+$\operatorname{span}\{1,e^{it\cdot x}\}$, with mixing density proportional to $(1-|\widehat\mu(t)|^2)|t|^{-d-\beta}$. Zero variance terms carry no mass. Each projection contains the constant space, so Theorem~\ref{thm:race} applies conditionally. At $\beta=2$ use the coordinate functions $x_j$ in place of the exponentials, with mixing weights proportional to their variances.
+
+Finally, for independent standard real Gaussians $G,G'$, the ratio of the two-point intensity to the one-point intensity at zero is
+\[
+ \frac{2\E|G|^\beta}{\E|G-G'|^\beta}=2^{1-\beta/2}.
+\]
+For $\beta>2$ the expected count decreases on a whole neighborhood of zero by continuity.
+\end{proof}
+
+For a probability invariant under a transitive group of isometries of a compact orbit, the same argument gives the next step for $0<\beta\le2$. A uniformly chosen point has the invariant law at both sizes. Pin this point at $x$. The remaining problem has sizes one and two with common base proportional to $|x-y|^\beta\mu(dy)$. This includes the circle and the sphere whenever the three-point law exists.
+
+\begin{remark}\label{rem:rayleigh}
+For general $\beta$ on the real line there is an exact finite reformulation. Universal inclusion at every size is equivalent to nonpositive pair correlations on every finite grid under every field, the Rayleigh property. For sufficiency approximate $\infty$ above by $M$ with mass $M^{-\beta(r-1)}$ and let $M\to\infty$. The conditioning argument applies unchanged, with all distance factors raised to $\beta$. Conversely fix a site $a$ and send each other site $x$ to $1/(x-a)$. Give the image site mass $w_x|x-a|^{\beta(r-1)}$. Chord cancellation makes the laws conditional on absence and presence of $a$ the size-$r$ and size-$(r-1)$ laws for these same masses. Inclusion therefore gives negative correlation with $a$. Degenerate conditioning gives zero covariance. We do not settle all intermediate exponents at arbitrary ranks.
+\end{remark}
+
+\subsection{A closed formula for the first step}
+For $0<\beta\le1$ there is a particularly short alternative. Set
+$D(x,y)=|x-y|^\beta$ and $b(x)=\int D(x,y)\mu(dy)$. Keep $x$ from $\{x,y\}$ with probability
+\[
+       p(x,y)=\frac{D(x,y)+b(y)-b(x)}{2D(x,y)} .
+\]
+The triangle inequality gives $|b(x)-b(y)|\le D(x,y)$. Thus $p$ is a probability, $p(x,y)+p(y,x)=1$, and integrating $2Dp$ in $y$ gives the constant $\int b\dd\mu$. The same proof works with any integrable metric.
+
+The formula also explains \eqref{eq:first}. Suppose $\mu$ is symmetric about zero on the line and $1\le\beta\le2$. Keep the actual pair law unchanged, but in the definition of $p$ and $b$ use
+\[
+    D(x,y)=\frac{(r+s)^\beta+|r-s|^\beta}{2},
+    \qquad r=|x|,\quad s=|y|.
+\]
+This averages the interaction over the two signs. Since $p$ depends only on the radii, the same verification applies after sign averaging. To see that $p$ is nonnegative consider $D$ as a function of $r,s$. One has $0\le\partial_r D\le\beta r^{\beta-1}$ almost everywhere. For $r\ge s$ this follows by concavity of the power $\beta-1$, and for $r<s$ use $(s+r)^{\beta-1}-(s-r)^{\beta-1}\le(2r)^{\beta-1}$, with the case $\beta=1$ immediate. Thus
+$|b(x)-b(y)|\le |r^\beta-s^\beta|\le D(x,y)$, the last bound by convexity applied to the larger radius. At $\beta=2$ we recover $p(x,y)=s^2/(r^2+s^2)$. In either construction the reverse insertion law is
+$2|x-y|^\beta p(x,y)\mu(dy)/Z_{2,\beta}$, with zero mass at $y=x$.
+
+
+\section{From the points back to the matrices}\label{sec:matrices}
+The normalizations below are those of \cite[\S3.8]{lyons}. Here $p_n$ is the monic polynomial orthogonal to lower degrees, $h_n$ is its squared norm, $dA$ is area measure and $\mathrm{He}_n$ is the probabilists' Hermite polynomial.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Ensemble & Base measure $\mu$ & $p_n(t)$ & $h_n$\\
+\midrule
+GUE & $e^{-t^2/2}\,dt/\sqrt{2\pi}$ on $\R$ & $\mathrm{He}_n(t)$ & $n!$\\
+CUE & $d\theta/(2\pi)$ on $t=e^{i\theta}$ & $t^n$ & $1$\\
+Complex Ginibre & $e^{-|t|^2}\,dA(t)/\pi$ on $\C$ & $t^n$ & $n!$\\
+Disk (OPE4) & $dA(t)/\pi$ on $|t|<1$ & $t^n$ & $1/(n+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Matrices and scope}
+For GUE or CUE, conjugate each diagonal spectrum by an independent Haar unitary. If given the smaller matrix, keep it and conjugate only the enlarged spectrum. Unitary invariance gives the correct marginal law. For complex Ginibre, use an upper triangular matrix with the enlarged spectrum in uniform random order on its diagonal and independent standard complex Gaussians strictly above it. Conjugate by an independent Haar unitary. This is the complex Schur decomposition law \cite{bd}, rescaled to entry variance one.
+
+\subsection{The spherical pencil}
+The spherical law is the spectrum of a ratio of two independent complex Ginibre matrices. An explicit reverse construction completes the matrix coupling in this example. We take standard complex Gaussians with planar density $e^{-|z|^2}/\pi$.
+
+\begin{proposition}\label{prop:pencil}
+Given a spherical configuration of size $r$ with its correct law, order its points uniformly and choose unit lifts $s_i=(a_i,b_i)$ with affine coordinates $z_i=a_i/b_i$. The pole has probability zero. Generate two upper triangular matrices $R,T$ as follows.
+\begin{enumerate}
+\item Independently for each $i$, take $|c_i|^2$ gamma with shape $r+1$ and rate one, with independent uniform phase. Put $(R_{ii},T_{ii})=c_i(a_i,b_i)$.
+\item Fill both strict upper triangles with independent standard complex Gaussians. Draw independent Haar unitary matrices $U,V$ of size $r$, independently of all preceding choices.
+\item Return $A=URV^*$ and $B=UTV^*$.
+\end{enumerate}
+Then $A,B$ are independent Ginibre matrices and $B^{-1}A$ has spectrum $\{z_i\}$. Independence here concerns the unconditional law within a size.
+\end{proposition}
+\begin{proof}
+Put $D(x_i,x_j)=|a_i b_j-a_j b_i|^2$. For two independent Gaussian matrices, the generalized Schur decomposition has Jacobian, up to a constant, given by \cite[Eq.~(8)]{qz} with signs $(1,-1)$,
+\[
+ |\Delta(z)|^2 |\det T|^{2(r-1)}
+ =\prod_{i<j}|R_{ii}T_{jj}-R_{jj}T_{ii}|^2
+ =\prod_i |c_i|^{2(r-1)}\prod_{i<j}D(x_i,x_j).
+\]
+One can see the product of minors directly. In the moving unitary frames write $X=U^*\dd U$, $Y=V^*\dd V$. For $i>j$ the two lower differentials have diagonal block
+$\left(\begin{smallmatrix} R_{jj}&-R_{ii}\\ T_{jj}&-T_{ii}\end{smallmatrix}\right)$
+acting on $(X_{ij},Y_{ij})$. All other lower variables in these two equations have larger index gap, so order the pairs by decreasing gap. Each complex determinant contributes its squared modulus to real volume. The remaining diagonal and upper differentials have identity blocks in the triangular entries, after fixing the diagonal phases.
+
+The Gaussian factor is $\exp(-\norm{R}_F^2-\norm{T}_F^2)$. In a complex diagonal pair, polar volume is proportional to $t\dd t\dd\sigma(x)\dd\theta$ for $t=|c|^2$ and fiber phase $\theta$. Thus the radial density is proportional to $t^r e^{-t}$, the point law is spherical, and the other entries have the asserted independent Gaussian laws. Diagonal phase redundancies in the unitary factors can be randomized freely because the triangular law is invariant under simultaneous left and right diagonal unitary actions on the pair. Finally $B^{-1}A=VT^{-1}RV^*$ gives the eigenvalues.
+\end{proof}
+
+\sub{Using the lift}
+Starting with a given Gaussian pair of size $n$, retain that pair, compute its ratio spectrum and convert to the sphere. Insert one point using Theorem~\ref{thm:race}. Apply Proposition~\ref{prop:pencil} only to the new spectrum. Both matrix-pair marginals are correct. The construction preserves the old ratio eigenvalues without requiring a principal-minor relation.
+
+\sub{Real symmetric matrices}
+With density proportional to $\exp(-\operatorname{tr}(A^2)/4)$ on real symmetric matrices, the eigenvalue density given by the orthogonal change of variables is proportional to $|\Delta(x)|\prod_j e^{-x_j^2/4}$. Indeed, differentiating $O\operatorname{diag}(x)O^{\mathsf T}$ in the moving frame gives the off-diagonal differentials $(x_j-x_i)(O^{\mathsf T}\dd O)_{ij}$. Thus Theorem~\ref{thm:beta} and Haar orthogonal conjugation also give nested GOE spectra. As for GUE, no dimension-dependent rescaling is made.
+
+\sub{Singular values of rectangular Gaussian matrices}
+Fix a nonnegative integer $a$. For each $n$, let $G_n$ have $n$ rows and $n+a$ columns of independent standard real or complex Gaussian entries. In the complex case normalize the expected squared modulus to one. There is a coupling for which the singular values of $G_n$ are among those of $G_{n+1}$ simultaneously for all $n$. In particular this applies to square Gaussian matrices.
+
+Indeed, writing $\beta=1$ in the real case and $\beta=2$ in the complex case, the Wishart density for the eigenvalues of $G_nG_n^*$ is $\mathcal L_{n,\beta}$ with weight proportional to
+\[
+            x^{\beta(a+1)/2-1}e^{-\beta x/2}\ind_{\{x>0\}}\dd x
+\]
+by the Laguerre change of variables \cite{debeta}. The crucial point is that the excess number of columns stays fixed, so the weight is independent of $n$. Use Theorem~\ref{thm:beta} for the real case and Theorem~\ref{thm:race} for the complex one. Take square roots and place the singular values in a rectangular diagonal matrix. Independent Haar changes of the left and right bases give the Gaussian data matrix by bi-invariance, since each orbit with prescribed singular values has a unique invariant probability. Here too the entries of the smaller matrix need not occur inside the larger one.
+
+
+\section{Consecutive windows on the circle}\label{sec:windows}
+
+In a nested coupling the prescribed marginals are laws of prefixes. Stationarity under
+shifts of the index would prescribe the same laws on all consecutive
+windows. The additional constraints already contradict one another on
+a finite interval. Throughout, windows are unordered and retain
+multiplicities. Write $\lambda$ for Haar probability on the circle
+and use total variation distance $\sup_A|P(A)-Q(A)|$.
+
+\begin{theorem}\label{thm:windows}
+In any random list of $10\,000$ circle points, some consecutive window of
+length $r$ has law at total variation distance greater than $10^{-11}$
+from $\mathrm{CUE}_r$. In particular, no stationary sequence has all
+the CUE prefix laws.
+\end{theorem}
+
+\subsection{The phases forced by the endpoints}
+For an exact CUE window $I$ of length $r$ and integer $a\ge1$, the trace identity of \cite[Theorem~2.1]{de} gives
+\begin{equation}\label{second}
+ \E\left|\sum_{j\in I} Z_j^a\right|^2=\min(a,r).
+\end{equation}
+Indeed the CUE kernel relative to $\lambda$ is
+$K_r(z,w)=\sum_{v=0}^{r-1}(z\bar w)^v$.
+The diagonal contributes $r$, and integrating $(z\bar w)^a$ against
+the two-point intensity $r^2-|K_r(z,w)|^2$ gives $-(r-a)_+$.
+Use zero for the empty window. From the identity on $[j,k]$, subtract
+the identities obtained by deleting either endpoint and add back the
+interior. If all four laws are exact, the second difference gives
+\begin{equation}\label{lag}
+ 2\E\Re (Z_j/Z_k)^a=-\ind_{\{a=k-j\}},\qquad
+ R_j(k)=(Z_j/Z_k)^{k-j},\quad j<k .
+\end{equation}
+The cancellation is illustrated in Figure~\ref{fig:windows}.
+\par
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.52cm]
+\foreach \x/\l in {0/j,1/{j+1},2/{j+2},3/{\cdots},4/{k-2},5/{k-1},6/k}{\node at (\x,4.15) {$\l$};}
+\foreach \y/\i/\f/\sgn/\clr in {3/0/6/+/lake,2/1/6/-/rust,1/0/5/-/rust,0/1/5/+/lake}{
+\node[\clr] at (-.9,\y){$\sgn$};
+\draw[\clr,very thick] (\i,\y)--(\f,\y);
+\foreach \k in {\i,...,\f}{\fill[\clr] (\k,\y) circle(2pt);}
+}
+\draw[thin,densely dashed,gray] (0,3.5)--(0,-.45) (6,3.5)--(6,-.45);
+\node[anchor=west] at (7,3) {$|S_{j,k}|^2$};
+\node[anchor=west] at (7,2) {$|S_{j+1,k}|^2$};
+\node[anchor=west] at (7,1) {$|S_{j,k-1}|^2$};
+\node[anchor=west] at (7,0) {$|S_{j+1,k-1}|^2$};
+\end{tikzpicture}
+\caption{Put $S_{a,b}=\sum_{h=a}^b Z_h^s$. An interior pair occurs with signs $+,-,-,+$. A pair with just one endpoint occurs once with each sign. Only the interaction of the two endpoints survives.}\label{fig:windows}
+\end{figure}
+\par
+Thus the resonant phase $R_j(k)$ has expected real part $-1/2$.
+Also, the angle of $Z_j/Z_k$, with a fair random change of sign, has
+density $1-\cos((k-j)t)$ relative to $\dd t/(2\pi)$, by Fourier uniqueness.
+
+\subsection{Cancellation without distributional assumptions}
+The phase array cannot sustain a common bias across many rows.
+For two rows a distance $d$ apart, the dependence on the late point
+$Z_k$ factors out as the same unit vector for every such pair,
+\begin{equation}\label{corr}
+ R_j(k)\overline{R_{j+d}(k)}=c_{jd}u_{jd}^{\,k}Z_k^{-d},
+ \qquad u_{jd}=Z_j/Z_{j+d},\quad c_{jd}=Z_j^{-j}Z_{j+d}^{j+d}.
+\end{equation}
+The other vectors, the exponentials in $k$, become mutually orthogonal
+in long averages. This gives cancellation even with arbitrary row phases.
+
+\begin{theorem}\label{thm:resonance}
+Let $(Z_j)_{j\ge1}$ be any sequence on the circle such that for each
+$d\ge1$ the ratios $u_{jd}$ are almost surely distinct as $j$ varies.
+Put
+\[
+ A_{m,N}=\sup_{h\ge m,\ |b_1|,\ldots,|b_m|\le1}
+ \frac1N\sum_{k=h+1}^{h+N}
+ \left|\frac1m\sum_{j=1}^m b_j R_j(k)\right|^2 ,
+\]
+where $h$ is integral and the $b_j$ are complex. Almost surely,
+\begin{equation}\label{row}
+ \limsup_{N\to\infty} A_{m,N}\le \frac1m+\frac{4}{3\sqrt m}.
+\end{equation}
+The same bound holds for $\limsup_N\E A_{m,N}$. In particular the mean
+over the first $m$ rows of the absolute values of their column
+Cesàro averages tends to zero, uniformly in the starting column,
+taking first the upper limit in $N$ and then letting $m\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Use any finitely supported probability weights $a_k$ on $k>m$. Write
+$F(u)=|\sum_k a_k u^k|$ and
+\[
+ S_d(k)=\sum_{j=1}^{m-d}b_j\bar b_{j+d}c_{jd}u_{jd}^{\,k},\qquad
+ B_d=\sum_{\substack{1\le j,l\le m-d\\ j\ne l}} F(u_{jd}/u_{ld}).
+\]
+By \eqref{corr}, Cauchy--Schwarz against $(Z_k^d)_k$ and expansion of
+the squared norms,
+\begin{equation}\label{windowbound}
+ \begin{aligned}
+ \sum_k a_k\left|\sum_{j=1}^m b_j R_j(k)\right|^2
+ &\le m+2\sum_{d=1}^{m-1}\left(\sum_k a_k|S_d(k)|^2\right)^{1/2}\\
+ &\le m+2\sum_{d=1}^{m-1}\sqrt{m-d+B_d}.
+ \end{aligned}
+\end{equation}
+For uniform weights on $N$ consecutive columns,
+$F(u)\le 2/(N|1-u|)$ for $u\ne1$, independently of the starting column.
+Thus for fixed $m$ each $B_d$ tends uniformly to zero. Now
+$\sum_{d=1}^{m-1}\sqrt{m-d}\le 2m^{3/2}/3$.
+The expectation bound follows from $A_{m,N}\le1$ and reverse Fatou.
+Aligning the row averages by the $b_j$ and applying Jensen bounds their
+mean absolute value by $\sqrt{A_{m,N}}$.
+\end{proof}
+
+Every sequence with CUE prefixes satisfies the distinctness hypothesis,
+since a ratio collision lies in a finite union of Haar-null sets for
+each prefix. If all windows were exact, \eqref{lag} would give $\E A_{m,N}\ge1/4$ for
+all $m,N$, contradicting \eqref{row}. The order of limits matters for
+general sequences. For $Z_j=\exp(i2^{-j})$ the ratios are distinct at
+each fixed lag, yet on columns $m<k\le2m$ the phases tend uniformly
+to one for $\sqrt m\le j\le m$.
+
+\subsection{A finite and stable obstruction}
+\begin{proof}[Proof of Theorem~\ref{thm:windows}]
+Suppose every window is within $10^{-11}$ of its target. The statistic
+in \eqref{second} lies in $[0,10^8]$, so its expectation has error at most
+$10^{-3}$. The four-window subtraction gives $\E\Re R_j(k)\le-0.498$.
+Take $m=77$, $L=4962$, and on $m<k\le m+2L-1=10\,000$ use
+\[
+ a_k=\frac{L-|k-m-L|}{L^2},\qquad
+ F(u)=L^{-2}\left|\sum_{v=0}^{L-1}u^v\right|^2.
+\]
+These weights sum to one. Apply \eqref{windowbound} with $b_j=1$,
+Jensen on the left and Cauchy--Schwarz on the right to obtain
+\begin{equation}\label{finite}
+ (0.498m)^2\le m+2\sqrt{(m-1)\left(\binom m2+\E B\right)},
+ \qquad B=\sum_{d=1}^{m-1} B_d .
+\end{equation}
+
+To remove the unknown ordering, let stars denote ordered tuples of
+distinct indices in the first $m$ positions. Pointwise,
+\[
+ B\le D:=\tfrac12\sum_{a,b,c,e}^{*}
+ F(Z_aZ_e/(Z_bZ_c))+\sum_{a,b,c}^{*}F(Z_aZ_c/Z_b^2).
+\]
+For disjoint edges $(j,j+d),(l,l+d)$ the first sum includes both the
+given tuple and its simultaneous reversal. The latter is outside the
+forward family and gives the same value since $F(u)=F(1/u)$.
+Overlapping edges form an arithmetic progression, whose two orders
+are covered by the triple sum.
+
+Under $\mathrm{CUE}_m$ the triple sum has mean at most $m^3/L$ by
+Hadamard's inequality for the three-point intensity and
+$\int F\dd\lambda=1/L$. For the quadruple sum integrate against
+$\det[K_m(z_i,z_j)]_{i,j=1}^4$. The constant coefficient contributes
+$(m)_4/L$, where $(m)_4=m(m-1)(m-2)(m-3)$.
+At frequency $r>0$ the exponents are $(r,-r,-r,r)$.
+Expanding the determinant, each permutation gives its sign times the
+number of assignments of kernel indices balancing these exponents.
+Fixed points cannot balance, and four-cycles have negative sign.
+Only two pairings match opposite signs, each giving $(m-r)_+^2$
+since the indices on each pair must differ by $r$ in a prescribed
+direction. Negative frequencies give the same bound, and the Fourier
+coefficients of $F$ lie in $[0,1/L]$. Hence
+\[
+ \E_{\mathrm{CUE}_m}D\le
+ \frac{(m)_4/2+2\sum_{r=1}^{m-1}(m-r)^2+m^3}{L}<3425 .
+\]
+Since $0\le D\le m^4/2+m^3$, the actual expectation increases by
+less than one. Then \eqref{finite} gives the contradiction
+\[
+ 1470<(0.498m)^2\le77+2\sqrt{76(2926+3426)}<1467 .\qedhere
+\]
+\end{proof}
+
+\subsection{Continuous ordering through length three}
+A short exact ordering can be constructed by selecting the endpoints.
+The lag-two identity dictates their symmetrized separation law.
+For a gap $t$, dividing its required density $1-\cos(2t)$ by the
+Vandermonde factor $2(1-\cos t)$ leaves $1+\cos t$. This suggests
+factoring the same term out of the selection probability.
+
+\begin{proposition}\label{prop:short}
+There is a stationary sequence with exact CUE windows through length
+three. Its conditional ordering probabilities for a triple can be taken
+polynomial in the cosines of the pairwise angular differences.
+\end{proposition}
+
+\begin{proof}
+Given a CUE triple, let $x$ be the cosine for a candidate endpoint
+pair and $y,z$ those for the other pairs. Choose this pair with probability
+$(1+x)P(x,y,z)/12$, where
+\begin{align*}
+ P(x,y,z)={}&5-3x-y-z+2yz\\
+ &+(1+y)(x-y)(x+y-6/5)\\
+ &+(1+z)(x-z)(x+z-6/5).
+\end{align*}
+Order the two endpoints fairly. In the cyclic sum of probabilities
+the correction terms cancel in pairs, and
+$x^2+y^2+z^2=1+2xyz$ gives normalization.
+For positivity,
+\begin{align*}
+ P(1,y,z)&=8/5+2yz+(y^2+z^2)/5-y^3-z^3
+ \ge 8/5-9(y-z)^2/10,\\
+ P(x,y,z)-P(1,y,z)&=(1-x)\big[3+(2+y+z)(1/5-x)\big].
+\end{align*}
+Since $(y-z)^2\le2(1-x)$ by the chord bound, we obtain
+$P\ge8/5+(1-x)[6/5-4(x-1/5)_+]\ge27/20$.
+
+With the candidate pair fixed, integrate its third point against
+$\lambda$, writing $\langle\cdot\rangle$ for this average.
+The three lines of $P$, after multiplication by $(1-y)(1-z)$,
+contribute respectively
+\[
+ 25/4+3x/2-x^2,\qquad
+ (x^2-3x/2-1/4)/2,\qquad (x^2-3x/2-1/4)/2.
+\]
+Indeed $\langle yz\rangle=x/2$, $\langle y^2\rangle=1/2$,
+$\langle y^3z\rangle=3x/8$ and
+$\langle y^2z^2\rangle=(1+2x^2)/8$ by cosine addition,
+with odd total degrees averaging to zero.
+Thus the sum is six. Multiplying the uniformly labeled density
+$8(1-x)(1-y)(1-z)/6$ by three times the selection probability and
+integrating gives endpoint density $2(1-x^2)=1-\cos(2t)$ at gap $t$.
+
+Reversal gives the same unordered law for both adjacent pairs.
+Rotation and reflection invariance make each ordered pair exchangeable.
+Subtracting the endpoint factorial intensity from the triple's
+two-point intensity leaves
+\[
+ (6-4\cos t-2\cos(2t))-(2-2\cos(2t))=4(1-\cos t).
+\]
+This counts both orientations of both adjacent pairs, so each has
+the $\mathrm{CUE}_2$ density $1-\cos t$. For points $a,b,c$ in that order take $x=\Re(a\bar c)$, $y=\Re(a\bar b)$, $z=\Re(b\bar c)$. Dividing the ordered triple density by $1-y$ gives the transition density
+\[
+              \frac{(1-x^2)(1-z)P(x,y,z)}{3}
+\]
+in $c$ relative to $\lambda$. Its integral is one even when $a=b$, by continuity. This defines an order-two Markov chain
+with invariant pair law, giving the claimed stationary extension.
+\end{proof}
+
+\begin{proposition}\label{prop:collision}
+For four points with all consecutive windows exact, no conditional
+ordering rule on a uniformly labeled input can extend continuously
+to collisions.
+\end{proposition}
+
+\begin{proof}
+The two lag-two edges in the output form one of three perfect matchings
+of the input labels. Denote their conditional matching probabilities
+by $p_M$. By \eqref{lag}, the probability that either lag-two gap lies
+within $\varepsilon$ of $\pi$ is $O(\varepsilon^3)$.
+At $(1,1,1,-1)$ every matching contains an antipodal edge.
+If the probabilities extended continuously, some $p_M$ would be
+bounded below by a positive constant throughout a neighborhood of
+this tuple. Within it, perturb the two other points to make all four
+distinct while keeping that edge antipodal. On a smaller product
+neighborhood the labeled $\mathrm{CUE}_4$ density is bounded below
+as well. Restricting that edge to gaps within $\varepsilon$ of $\pi$
+therefore gives probability at least $c\varepsilon$ for this matching
+and gap, a contradiction. This argument leaves measurable orderings
+at length four open.
+\end{proof}
+
+
+\subsection{Rigidity of the weight and resonant lags}\label{sec:rigidity}
+For an orthogonal polynomial ensemble the one-point intensities already
+impose a strong restriction on stationary orderings. Every new point
+must have the law of the first one.
+
+\begin{corollary}\label{cor:fixedweight}
+No univariate orthogonal polynomial ensemble on $\C$ with a fixed
+weight admitting all sizes has a stationary ordering.
+\end{corollary}
+\begin{proof}
+Normalize the weight to a probability $\mu$ and let $\varphi_j$ be its
+orthonormal polynomials of degree $j$. The size-one law is $\mu$.
+Stationarity therefore gives
+\[
+ \sum_{j=0}^{n-1}|\varphi_j|^2\dd\mu=n\dd\mu .
+\]
+Subtracting successive identities and using continuity gives
+$|\varphi_j|=1$ throughout the support. Taking $j=1$ puts the support on
+$|z-c|=r$, where $c=\int z\dd\mu$ and $r^2=\int |z-c|^2\dd\mu>0$.
+
+Write $p_j(w)=\varphi_j(c+rw)$. On the unit circle $|p_j|^2-1$
+is a Laurent polynomial with infinitely many zeros, since all sizes
+exist. It vanishes identically. If the lowest power present in $p_j$
+were $k<j$, the coefficient at frequency $j-k$ in $|p_j|^2$ would be
+the nonzero product of the leading coefficient and the conjugate
+of the lowest one. Thus $p_j$ is a unimodular multiple of $w^j$.
+Orthogonality to constants forces every positive Fourier moment
+of the law of $w=(z-c)/r$ under $\mu$ to vanish. This law is $\lambda$, so
+the transformed windows are CUE, contradicting Theorem~\ref{thm:windows}.
+\end{proof}
+
+Other projections can have the required one-point intensities at
+every size. An independent copy lets us detect a bias in their
+endpoint correlations even if its sign changes with the lag.
+
+\begin{proposition}\label{prop:sparseresonance}
+Let $(Z_j)$ be stationary on the circle with every finite block
+absolutely continuous relative to product Haar measure. For each
+integer $q\ge1$, put $c_d(s)=\E[(Z_1/Z_{1+d})^{qd+s}]$. Then
+\[
+ \lim_{N\to\infty}\sup_{H\ge0,\ s\in\mathbb Z}
+ \frac1N\sum_{d=H+1}^{H+N}|c_d(s)|^2=0 ,
+\]
+where $H$ is integral. In particular, for fixed $s$ and $\varepsilon>0$
+the proportion of lags with $|c_d(s)|\ge\varepsilon$ tends to zero
+uniformly over intervals of length $N$.
+\end{proposition}
+\begin{proof}
+Take an independent copy $(Z'_j)$ and put $W_j=Z_j/Z'_j$,
+$Y_j=W_j^q$. Conditional on $(Z'_j)$, rotation followed by the
+$q$th power preserves product Haar measure, so the blocks of $Y$
+remain absolutely continuous. Thus Theorem~\ref{thm:resonance} applies. Independence and stationarity give
+\[
+ |c_{k-j}(s)|^2
+ =\E\big[ W_k^{-s} W_j^s (Y_j/Y_k)^{k-j}\big].
+\]
+Average over $1\le j\le m$ and $H+m<k\le H+m+N$.
+By Cauchy--Schwarz the result is at most
+$(\E A_{m,N}(Y))^{1/2}$, using row factors $W_j^s$.
+For each row the lag interval is shifted by $m-j$, changing the desired
+average by at most $m/N$. The bounds are uniform in $H,s$.
+Apply \eqref{row} first as $N\to\infty$, then let $m\to\infty$.
+\end{proof}
+
+For example, let the size-$n$ projection in $L^2(\lambda)$ use the
+first $n$ frequencies $F_n$ of $0,1,4,5,8,9,\ldots$.
+In a stationary ordering each block law is absolutely continuous, since
+its average over permutations has a density. For even $d>0$, addition of $2d$
+moves each frequency forward exactly $d$ places. As in \eqref{second},
+\[
+ \E\left|\sum_{j=1}^n Z_j^{2d}\right|^2
+ =n-|F_n\cap(F_n+2d)|=\min(n,d).
+\]
+Endpoint subtraction at length $d+1$ gives $\Re c_d(0)=-1/2$ for
+$q=2$ at every even lag. The mean square is thus at least $1/8$
+over any even number of consecutive lags, an impossibility.
+
+
+\section{Splitting four circle points into two pairs}\label{sec:matching}
+
+Can we divide a $\mathrm{CUE}_4$ sample so that both pairs have law
+$\mathrm{CUE}_2$? A uniformly chosen pair has too little repulsion.
+The expected cosine of its angular separation is $-1/4$, whereas
+$\mathrm{CUE}_2$ requires $-1/2$, as the calculation below shows.
+To prescribe both laws, choose a perfect matching using the geometry
+of the four points and then toss a fair coin to label its two edges.
+For a rotation invariant rule it suffices to control the separation
+of a uniformly chosen edge.
+
+\begin{theorem}\label{thm:matching}
+A $\mathrm{CUE}_4$ sample can be partitioned into two exchangeable
+$\mathrm{CUE}_2$ samples. Each of the three matchings can be given
+conditional probability greater than $1/18$ everywhere.
+\end{theorem}
+
+\subsection{Coordinates for the matchings}
+See Figure~\ref{fig:match} for an example of the rule. The numbers there can be recovered from the coefficient table below.
+\par
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\foreach \u/\a/\b/\c/\p in {0/2/3/4/0.0964,4/3/2/4/0.6126,8/4/2/3/0.2910}{
+\begin{scope}[xshift=\u cm]
+\draw[gray!75] (0,0) circle (1.12);
+\foreach \ang/\j in {20/1,65/2,155/3,260/4}{
+  \coordinate (p\j) at (\ang:1.12);
+  \node at (\ang:1.37) {$\j$};
+}
+\draw[lake,line width=1.35pt] (p1)--(p\a);
+\draw[white,line width=4pt] (p\b)--(p\c);
+\draw[rust,line width=1.35pt] (p\b)--(p\c);
+\foreach \j in {1,2,3,4}{\fill (p\j) circle (1.7pt);}
+\node at (0,-1.86) {$1\a\mid\b\c$};
+\node at (0,-2.39) {$\p$};
+\end{scope}}
+\end{tikzpicture}
+\caption{One input, with angles $20^\circ,65^\circ,155^\circ,260^\circ$, and the three matching probabilities rounded to four places. The middle choice keeps both edges long. Choosing it every time would give the wrong distribution of short edges.}\label{fig:match}
+\end{figure}
+\par
+Write the four points as $e^{i\theta_j}$ and put
+\[
+ \alpha=\tfrac12(\theta_1+\theta_2-\theta_3-\theta_4),\qquad
+ x=\cos\alpha .
+\]
+Cycle the indices $2,3,4$ to obtain $\beta,\gamma$ and $y,z$.
+Thus $x,y,z$ correspond to $12|34,13|24,14|23$, respectively.
+Each phase measures the angle between the two arc midpoints obtained
+by averaging the chosen lifts of the endpoints. Changing one lift by
+$2\pi$ negates all three cosines. Relabeling permutes them.
+
+These coordinates simplify both the density and the target marginal.
+Indeed $\theta_1-\theta_2=\beta+\gamma$ and
+$\theta_3-\theta_4=\beta-\gamma$. Hence the chord lengths
+$d_{jk}=|e^{i\theta_j}-e^{i\theta_k}|$ satisfy
+$d_{12}d_{34}=2|y-z|$. Multiplication over the three matchings gives
+the uniformly ordered density relative to product Haar probability,
+\[
+ Q=\frac{1}{4!}\prod_{j<k}d_{jk}^2
+   =\frac83\Delta^2,\qquad \Delta=(x-y)(y-z)(z-x).
+\]
+Under the reference measure take independent uniform lifts modulo
+$4\pi$. The phases $\alpha,\beta,\gamma$ are independent uniform
+angles modulo $2\pi$. Indeed the three rows acting on the half-angles
+are orthogonal integer vectors, so the associated torus homomorphism
+is onto and preserves Haar probability.
+
+Let the probability of $12|34$ be $P(x,y,z)/3$ and use cyclic
+permutations for the other choices. We seek a nonnegative polynomial
+on the cube, symmetric in $y,z$, invariant under simultaneous negation,
+with cyclic sum three. After labeling the edges and ordering each
+uniformly, the output density is $QP$. In fact each of the eight
+orders for a given matching has conditional probability $P/24$ in
+its output coordinates, and the input is exchangeable.
+
+Define $L_r$ by linear extension of
+\begin{equation}\label{eq:matching-moments}
+ L_r(x^a y^b z^c)=M(a,0)M(b,r)M(c,r),\qquad
+ M(a,r)=2^{-a}\binom{a}{(a+r)/2},
+\end{equation}
+with invalid binomial indices giving zero. Expanding the cosines shows
+that $L_r$ integrates against $e^{ir(\beta+\gamma)}$ under the
+reference measure. Thus the desired separation density $1-\cos t$
+requires $L_1(QP)=-1/2$ and $L_r(QP)=0$ for $r\ge2$.
+These conditions suffice by rotation invariance and normalization.
+Only $2r\le 6+\deg P$ need be tested.
+
+\subsection{A positive solution}
+To impose the cyclic identity in advance, put
+\[
+ U_{abc}=x^a(y^b z^c+y^c z^b)-x^b(y^a z^c+y^c z^a).
+\]
+The cyclic sum of each difference is zero. At any fixed even degree
+the moment equations are linear in the coefficients of these
+differences. Requiring nonnegative Bernstein coefficients on each
+octant adds finitely many linear inequalities. This gives a way to
+search for the rule using only linear programming.
+
+\begin{proof}[Proof of Theorem~\ref{thm:matching}]
+Take $P=1+\sum w_{abc}U_{abc}/75392$ with the following entries.
+\[
+\begin{array}{cr@{\qquad}cr@{\qquad}cr}
+abc&w_{abc}&abc&w_{abc}&abc&w_{abc}\\ \hline
+011&-2175 &202&3534   &312&49476\\
+022&1605  &204&-29450 &400&3534\\
+101&67146 &211&62434  &402&50654\\
+103&74062 &213&8246   &411&-60078\\
+105&-62746&301&-124868&501&57722\\
+200&-41230&303&10602  &600&9424
+\end{array}
+\]
+All terms have even total degree. To verify positivity it suffices by
+symmetry to consider signs $(+,s,t)$ as in the next table. Write
+$H=75392P$ and set
+\[
+ T(i,a)=60\binom{i}{a}\big/\binom{6}{a},\qquad
+ B_{ijk}^{st}=\sum_{a,b,c}[x^a y^b z^c]H\,
+ s^b t^c T(i,a)T(j,b)T(k,c).
+\]
+For a binomial variable $I$ with parameters $6,u$, we have
+$\E T(I,a)=60u^a$ by counting successful $a$-subsets. Applying this
+identity independently in the three variables expresses
+$60^3 H(u,sv,tw)$ as a convex combination of the $B_{ijk}^{st}$
+for $u,v,w\in[0,1]$. Substitution for $0\le i,j,k\le6$ gives
+\[
+\begin{array}{c|rrr}
+(s,t)&(+,+)&(+,-)&(-,-)\\ \hline
+\min B_{ijk}^{st}&3424188000&3992868000&2886093600\\
+(i,j,k)\text{ attaining it}&(6,1,1)&(6,0,1)&(6,2,5)
+\end{array}
+\]
+Consequently $P\ge1202539/6785280>1/6$.
+
+For the marginal, let $H_d$ denote the homogeneous part of $H$ of
+degree $d$. Here are the integer contributions
+$256 L_r(\Delta^2 H_d)$ computed by \eqref{eq:matching-moments}.
+\[
+\begin{array}{c|rrrr}
+ r\backslash d&0&2&4&6\\ \hline
+ 0&7237632&0&0&0\\
+ 1&-1809408&-5755904&4375809&-429313\\
+ 2&-1206272&4729228&-2544793&-978163\\
+ 3&-603136&666932&-1245057&1181261\\
+ 4&0&359744&-613291&253547\\
+ 5&0&0&27332&-27332\\
+ 6&0&0&0&0
+\end{array}
+\]
+For instance, at $r=6$ only $y^6z^6$ can contribute, and
+$[y^4 z^4](y-z)^2 H_6(0,y,z)=-21204+42408-21204=0$.
+Dividing the row sums by $96\cdot75392$ gives $1,-1/2,0,\ldots,0$,
+as required. The first column alone corresponds to uniform matching.
+\end{proof}
+
+\subsection{Why degree six appears}
+\begin{proposition}\label{prop:matching-degree}
+Among matching rules polynomial in $x,y,z$ with the symmetries above,
+six is the least possible total degree for the two prescribed marginals.
+\end{proposition}
+
+\begin{proof}
+Simultaneous negation eliminates odd degrees. Up to degree four write
+$P=1+\sum_{j=1}^7 c_j U_{\nu_j}$, where
+\[
+ (\nu_1,\ldots,\nu_7)=(101,200,103,202,211,301,400).
+\]
+Indeed group monomials by their unordered triple of exponents. After
+symmetry in $y,z$, one term remains for each distinct choice of the
+exponent of $x$. The cyclic sum removes one dimension in each group,
+and the displayed differences span the remaining directions.
+
+Applying \eqref{eq:matching-moments} for $1\le r\le5$ and reducing
+the resulting linear system gives
+\[
+\begin{aligned}
+110c_1+339c_5-312c_6+363c_7&=320,\\
+110c_2-102c_5+16c_6+121c_7&=40,\\
+11c_3-80c_5+71c_6-66c_7&=-48,\\
+11c_4-40c_5+30c_6-33c_7&=-24.
+\end{aligned}
+\]
+The following positive combination of four evaluations eliminates the
+three free coefficients. The first row gives eight times the test point.
+\[
+\begin{array}{c|rrrr}
+ 8p_j &(7,-8,-4)&(7,-5,-4)&(7,-4,-4)&(7,0,8)\\ \hline
+ w_j &1500966192&15017640&241829561&110856735
+\end{array}
+\]
+Direct substitution gives $\sum_j w_jP(p_j)=-1706342859/64$.
+This is impossible even if nonnegativity is imposed only almost surely,
+since the cosine law weighted by $Q$ has full support on the cube and
+$P$ is continuous.
+\end{proof}
+
+\subsection{Uniform root grids}
+\begin{corollary}\label{cor:matching-grids}
+On the $N$th roots of unity, the projection onto frequencies $0,1,2,3$
+splits into two exchangeable samples from the projection onto $0,1$
+for every $N\ge4$. The same polynomial $P$ works for $N\ge7$.
+\end{corollary}
+
+\begin{proof}
+The ordered densities relative to uniform product measure have the
+same formulas by discrete orthogonality. In each original angle the
+frequencies of $Q$ have absolute value at most three. Those of $P$
+are integers by lift invariance and have absolute value at most
+$6/2=3$. Thus in $QP$ the bound is six. For $N\ge7$, averaging over
+the last two grid angles retains only frequency zero in each, just as
+Haar integration does. The resulting marginal identity holds pointwise
+by continuity.
+
+The cutoff is sharp for this $P$. To see the aliasing, expand $QP$ in
+the three phases. A term with frequencies $(u,v,w)$ has original
+frequencies
+\[
+ \tfrac12(u+v+w,u-v-w,v-u-w,w-u-v).
+\]
+Summing over frequencies congruent to $(1,-1,0,0)$ modulo $N$ gives,
+for $N=4,5,6$ respectively, the first separation coefficients
+\[
+ -\frac{4183}{7068},\qquad -\frac{2435337}{4825088},\qquad
+ -\frac{3651761}{7237632}.
+\]
+
+For the smaller grids use the following probabilities in the order
+$12|34,13|24,14|23$. Number the sites $0,\ldots,N-1$. Rotate the
+missing sites to the indicated positions, choosing uniformly among
+eligible rotations, and label the four occupied sites in increasing order.
+\[
+\begin{array}{ccl}
+N&\text{missing sites}&\text{matching probabilities}\\ \hline
+4&\varnothing&(1,2,1)/4\\
+5&\{0\}&(4-\sqrt5,4+\sqrt5,2)/10\\
+6&\{0,1\}&(2,4,2)/8\\
+6&\{0,2\}&(1,6,1)/8\\
+6&\{0,3\}&(1,3,4)/8
+\end{array}
+\]
+By rotation symmetry it suffices to check the shorter grid distance.
+The target masses at distances $j=1,\ldots,\lfloor N/2\rfloor$ are
+$4\sin^2(\pi j/N)/N$, halved at $j=N/2$, by the two-point density.
+The first two rows give distance-one probabilities $1/2$ and
+$(5-\sqrt5)/10$. For $N=6$ the holes themselves have the target
+pair law by complementary minors of the unitary Fourier matrix, since
+the remaining frequencies $4,5$ are a translate of $0,1$.
+Thus the last three rows have weights $1/6,1/2,1/3$. Counting the
+two edge lengths in each matching gives conditional distance laws
+$(3,4,1)/8$, $(1,4,3)/8$, $(1,4,3)/8$. Their mixture is again
+$(1/6,1/2,1/3)$.
+\end{proof}
+
+
+\subsection{Changing the circle measure}\label{sec:perturbation}
+
+Which features of Haar measure are needed for a split?
+Write $m_j=\int z^j\dd\mu(z)$ for the moments of a circle probability
+$\mu$, and $\mathcal X_n(\mu)$ for the projection law of
+$1,z,\ldots,z^{n-1}$ in $L^2(\mu)$. A split of size $a+b=N$
+partitions a sample of law $\mathcal X_N(\mu)$ into samples of laws
+$\mathcal X_a(\mu)$ and $\mathcal X_b(\mu)$.
+
+\begin{proposition}\label{prop:split-moments}
+Let $1\le a\le b$ and suppose the support has at least $2N-1$ points.
+The first intensities of sizes $a,b$ add to that of size $N$ if and
+only if $m_1=\cdots=m_{N-1}=0$. Thus these equalities are necessary
+for a split, and sufficient when $a=1$.
+\end{proposition}
+\begin{proof}
+For the orthonormal polynomials $\varphi_j$ with positive leading
+coefficients $\kappa_j$, the intensity condition gives
+\[
+ \sum_{j=b}^{N-1}|\varphi_j|^2=\sum_{j=0}^{a-1}|\varphi_j|^2
+\]
+on the support by continuity, hence everywhere on the circle by
+Laurent interpolation. Descend from $k=N-1$ to $1$, assuming
+$\varphi_j=z^{j-k}\varphi_k$ for $k\le j<N$. The coefficient at
+frequency $k$ on subtracting the right side from the left is
+\[
+ \bigl(N-\max(b,k)-(a-k)_+\bigr)\kappa_k\overline{\varphi_k(0)}.
+\]
+The parenthesis is $\min(a,k,N-k)>0$. Hence $\varphi_k(0)=0$.
+Division by $z$ preserves the norm and gives orthogonality to
+degrees below $k-1$, so $\varphi_k/z=\varphi_{k-1}$. This proves
+that all the polynomials are monomials, equivalently that the stated
+moments vanish. Conversely the monomials give constant intensities.
+For $a=1$ use Theorem~\ref{thm:race} to keep a size-$b$ sample.
+The remaining singleton has law $\mu$ by subtraction.
+\end{proof}
+
+For four points the first three moment conditions give a common
+normalization. The ordered densities at sizes four and two relative
+to product $\mu$ are $Q$ from Theorem~\ref{thm:matching} and
+$D(u,v)=|u-v|^2/2$. We first show how to correct a small error in
+the pair density by transferring probability between matchings.
+
+Write $e_{uv}=(\delta_{(u,v)}+\delta_{(v,u)})/2$ and put
+\[
+ S(u,v,w,t)=e_{uv}+e_{wt}-e_{uw}-e_{vt}.
+\]
+This signed measure has both marginals zero. Moving one unit of
+probability from $13|24$ to $12|34$ changes the law of a uniformly
+chosen, uniformly ordered edge by $S/2$.
+
+\begin{lemma}\label{lem:edge-correction}
+Assume $m_1=m_2=m_3=0$. Let $h$ be symmetric and Borel with
+$|h|\le\eta D$ and $\int h(u,v)\dd\mu(v)=0$ for $\mu$-almost every
+$u$. There is a signed measure $W$ on ordered quadruples such that
+\[
+ h\,\mu^2=\int S\dd W,\qquad |W|\le C\eta Q\,\mu^4
+\]
+for an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+Choose four auxiliary points, called anchors, from $\mu^4$ conditioned
+on all mutual distances being at least $1/8$. The conditioning event
+has probability at least $1/512$. Indeed $\int Q\dd\mu^4=1$,
+$Q\le 4^6/24$ everywhere and $Q\le 4^5/(64\cdot24)=2/3$ off the event.
+Fix the anchors for now, using their indices also for their locations.
+Call an anchor far from $u$ if its distance from $u$ is at least
+$r=1/16$. At most one fails this test. Always take the first eligible
+choice in lexicographic order, so all choices are Borel.
+
+For each $(u,v)$ choose distinct anchors $I=I(u,v),J=J(u,v)$ far
+from both. Subtract from $h\,\mu^2$ the integral
+\[
+ \int h(u,v)S(u,v,I,J)\dd\mu(u)\dd\mu(v).
+\]
+By symmetry the first term removes $h\,\mu^2$ itself. What remains
+is a linear combination of anchor edges with coefficients $O(\eta)$
+and the measure $\sum_i\int c_i(u)e_{ui}\dd\mu(u)$, where
+\[
+ c_i(u)=\int h(u,v)
+ \bigl(\ind_{\{I(u,v)=i\}}+\ind_{\{J(v,u)=i\}}\bigr)\dd\mu(v).
+\]
+Each $c_i$ is bounded by $4\eta$ and vanishes unless $i$ is far from
+$u$. Their sum is zero almost everywhere by the row condition.
+This computation uses the displayed integrals even when $u$ itself
+is an anchor of positive mass.
+
+Choose a far anchor $l=l(u)$. In the sum replace $e_{ui}$ by
+$e_{ui}-e_{ul}$. For each far $i\ne l$, choose a third far anchor
+$k$ and use
+\[
+ e_{ui}-e_{ul}=S(u,i,l,k)+e_{ik}-e_{lk}.
+\]
+After subtracting these integrated switches, only anchor edges remain
+with coefficients $O(\eta)$. Their incident sums vanish since every
+switch preserves the marginals. Adding the equations at two vertices
+and subtracting the other two shows that opposite edges have equal
+coefficients. The three common coefficients sum to zero, so the
+remainder is a combination of two differences of matchings, again
+switches with coefficients $O(\eta)$.
+
+Average these representations over the anchors. Define $W$ by placing
+each switch coefficient on its ordered quadruple and integrating.
+For each fixed choice of indices, retain the choice indicator in the
+integrand. The joint anchor density is bounded by $512$, so integrating
+out unused anchors gives a density relative to $\mu^4$ bounded in
+absolute value by $512\eta D(u,v)$ for the first switches and by
+$O(\eta)$ for all others. There are only finitely many index patterns.
+In the first switches all distances except $|u-v|$ are at least $r$,
+so $Q\ge r^{10}D(u,v)/12$. In the others $Q\ge r^{12}/24$.
+This proves the domination, including on diagonals. For a coarse numerical bound one can take $C=2^{72}$. There are at most $12$ choices for $I,J$ and $24$ for $i,l,k$. The sum of absolute coefficients of the remaining anchor edges is at most $2\eta+2\cdot4\cdot4\eta=34\eta$. Two fixed switches suffice there, each with coefficient at most $34\eta$. Consequently it suffices that
+\[
+ C\ge512\big(12\cdot12r^{-10}+(24\cdot4+2\cdot34)24r^{-12}\big).
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:perturb}
+There is an absolute $\delta_*>0$ such that every circle probability
+with $m_1=m_2=m_3=0$ and $\delta=\max_{4\le j\le6}|m_j|\le\delta_*$
+admits a split into two exchangeable pairs. Each matching can have
+conditional probability at least $1/36$ at every input.
+\end{theorem}
+
+\begin{proof}
+Use the polynomial rule first. As before, the resulting ordered
+density is $QP$. The error to be added is
+\[
+ h(u,v)=D(u,v)-\int (QP)(u,v,w,t)\dd\mu(w)\dd\mu(t).
+\]
+It is symmetric with zero rows since the first output point is uniform
+among the four inputs and both sizes have one-coordinate law $\mu$.
+
+Cancel the first squared chord in $R=QP/D$. This gives a nonnegative
+trigonometric polynomial of degree at most six in each of $w,t$.
+Its Haar integral in these variables is identically one by
+Theorem~\ref{thm:matching} and continuity, including at $u=v$.
+For any nonnegative trigonometric polynomial $f$ of degree at most
+six, averaging over rotated $j$th roots for $4\le j\le6$ retains
+only frequencies $0,\pm j$. Minimizing over rotations gives
+$2|\widehat f(j)|\le\widehat f(0)$. Hence integrating against $\mu$
+instead of Haar changes the integral by at most $3\delta$ times the
+Haar integral. Applying this twice yields
+$|h|\le (6\delta+9\delta^2)D$.
+
+Take $W$ from Lemma~\ref{lem:edge-correction} and choose a Borel version
+of $F=\dd W/\dd(Q\mu^4)$ bounded everywhere by
+$C(6\delta+9\delta^2)$. On uniformly ordered input transfer $2F$
+from $13|24$ to $12|34$, reversing direction for negative values.
+For example, with $\delta_*=2^{-84}$ this costs at most $1/36$ from the
+original floor of $1/18$. Averaging over input orders gives a rule
+on sets. Label the two edges by a fair coin. Each ordered pair law
+gains exactly $\int S\dd W=h\,\mu^2$.
+\end{proof}
+
+The radius just obtained is only a sufficient bound. For example, mix the uniform measures on seventh and fourth roots
+with respective weights $1-\varepsilon$ and $\varepsilon$.
+Then $\delta=\varepsilon$ and the first three moments vanish.
+This gives a family of atomic examples with a nonzero fourth moment.
+
+\begin{remark}
+The correction also preserves a positive lower bound under small
+changes in total variation from any measure $\mu$ with the first
+three moments zero and a uniformly positive rule, provided the new
+measure $\nu\ll\mu$ has the same three vanishing moments. Indeed,
+reuse the old rule with fair edge labels and uniform orders. Its
+ordered density has the form $QP$ with $0\le P\le3$. The old pair
+identity holds $\nu^2$-almost everywhere. Since $Q/D$ is bounded,
+replacing $\mu^2$ by $\nu^2$ in the integral gives an error bounded by
+$O(\norm{\nu-\mu}_{\TV})D$ almost everywhere. Set it to zero on the
+exceptional symmetric null set and apply the lemma with $\nu$.
+\end{remark}
+
+\begin{example}
+The Cayley map $x\mapsto(x-i)/(x+i)$ takes
+$\dd x/(\pi(1+x^2))$ to Haar probability. The squared chord becomes
+$4(x-y)^2/((1+x^2)(1+y^2))$. Thus the real Cauchy ensemble with
+density proportional to
+\[
+ \prod_{j<k}(x_j-x_k)^2\prod_{j=1}^n(1+x_j^2)^{-n}
+\]
+at $n=4$ splits into two exchangeable copies at $n=2$ by transporting
+the circle matching. The change of exponent comes from the $n-1$
+chords incident to each point.
+\end{example}
+
+
+\section{Prescribing the law of the complement}\label{sec:splits}
+
+An inclusion coupling prescribes the laws of the smaller sample and
+the larger one. What can we require of the points left over?
+For orthogonal subspaces $H_1,H_2$ of $\ell^2(E)$, Lyons asks whether
+their projection processes can be coupled disjointly so that their
+union has the projection law of $H_1\oplus H_2$
+\cite[Question~10.1]{lyons03}. See also \cite{lyons} for the coupling
+questions and \cite{shmalo} for related work on finite sets.
+
+On the circle take adjacent Fourier blocks $0,\ldots,a-1$ and
+$a,\ldots,a+b-1$, with $a,b\ge1$. Shifting a block multiplies each
+row of its evaluation matrix by a unit scalar, preserving the law.
+Thus the circle analogue asks for
+\[
+ X=A\sqcup B,\qquad X\sim\mathrm{CUE}_N,\quad
+ A\sim\mathrm{CUE}_a,\quad B\sim\mathrm{CUE}_b,\qquad N=a+b.
+\]
+On a uniform grid of at least $N$ roots of unity the same blocks
+give a discrete instance of Lyons's question.
+When $b=1$, any nested coupling works. Subtracting the first
+intensities gives $\E B=\lambda$ as measures, which determines the
+singleton law. Theorem~\ref{thm:matching} and
+Corollary~\ref{cor:matching-grids} treat $a=b=2$.
+
+\begin{proposition}\label{prop:split-tests}
+Write $\E_r$ for expectation under $\mathrm{CUE}_r$. A split exists
+if and only if for every pair of continuous real functions $f,g$
+on the respective symmetric powers of the circle,
+\[
+ \E_a f+\E_b g\le
+ \E_N\max_{S\subset X,\ |S|=a}\bigl(f(S)+g(X\setminus S)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Give $X$ a uniform ordering and adjoin an $a$-subset of its labels.
+All joint laws with the prescribed ordered marginal form a compact
+convex set in the weak topology, since both spaces are compact.
+Reading off the selected and remaining configurations is continuous
+even at coincident coordinates in the symmetric powers. Thus the
+attainable pairs of laws form a compact convex set as well. Its
+support function at $(f,g)$ is the right side, since one may take
+the first maximizing label subset in a fixed enumeration. Separation
+by continuous linear functionals gives the assertion.
+\end{proof}
+
+\subsection{Two restrictions on a possible rule}
+
+Even prescribing $A$ alone requires some geometric information if
+the rule treats all cyclic ranks alike.
+
+\begin{proposition}
+A random pattern of $2\le a<N$ cyclic ranks, independent of the
+angles and invariant under cyclic shifts of the ranks, cannot select
+a $\mathrm{CUE}_a$ sample from $\mathrm{CUE}_N$.
+\end{proposition}
+
+\begin{proof}
+Put $D_r(t)=\sum_{j=0}^{r-1}e^{ijt}$. The ordered pair intensity at
+angular displacement $t$ is
+\[
+ \rho_r(t)=r^2-|D_r(t)|^2
+ =\frac{r^2(r^2-1)}{12}t^2
+ \left(1-\frac{2r^2-3}{60}t^2+O(t^4)\right).
+\]
+For $t\downarrow0$, pairs with a point on the intervening short arc
+contribute at most
+$O(\int_0^t t^2s^2(t-s)^2\dd s)=O(t^7)$, by retaining the three
+corresponding squared chords in the Vandermonde density and bounding
+the rest. Every adjacent pair survives with the same probability $p$.
+The selected intensity is therefore $p\rho_N(t)+O(t^7)$. Equality
+with $\rho_a$ forces $p>0$ at quadratic order and $a=N$ at quartic order.
+\end{proof}
+
+\begin{proposition}
+In every split there are disjoint arcs $I,J$ with
+$\operatorname{Cov}(A(I),B(J))>0$.
+\end{proposition}
+
+\begin{proof}
+Write $A_I=A(I)$ and similarly for $B,X$. Expanding the covariance
+of $X_I,X_J$ and using the three pair intensities gives
+\[
+ \operatorname{Cov}(A_I,B_J)+\operatorname{Cov}(B_I,A_J)
+ =\int_{I\times J} F(\arg(y/x))\dd\lambda(x)\dd\lambda(y),
+\]
+where $F(t)=|D_a(t)|^2+|D_b(t)|^2-|D_N(t)|^2$.
+At $t=2\pi/N$ the integrand is
+$2\sin^2(\pi a/N)/\sin^2(\pi/N)>0$. Take sufficiently short arcs
+centered at this displacement and interchange them if necessary.
+\end{proof}
+
+In particular $G(s,t)=\E s^{A_I}t^{B_J}$ for these arcs cannot be
+real stable. Indeed, if $G$ were nonvanishing when both arguments
+have positive imaginary part, then for $s$ just above $1$ all roots
+$\beta$ in $t$ would have nonpositive imaginary part. Hence
+$G_t(s,1)/G(s,1)=\sum_\beta(1-\beta)^{-1}$ would have nonpositive
+imaginary part. Its derivative at $s=1$, precisely the covariance,
+would be nonpositive by taking $s=1+i\varepsilon$.
+
+\subsection{One split versus all windows}
+
+If the two pairs in Theorem~\ref{thm:matching} are each ordered by
+independent fair coins and concatenated, the middle pair has expected
+gap cosine $-1/8$. Indeed \eqref{second} gives $-3/2$ for the expected
+sum over all six pairs. The two matched pairs contribute $-1$,
+leaving $-1/2$ shared uniformly over four cross pairs.
+Thus this ordering misses the middle window's target $-1/2$.
+More generally, in a single nested chain the increments are exactly
+the windows of its arrival list, so Theorem~\ref{thm:windows} excludes
+prescribing all their CUE laws simultaneously. Whether a separate
+coupling exists for each prescribed split $a+b$ remains unresolved here.
+
+\appendix
+
+\section{A flow with singular rates}\label{sec:singular}
+
+To match the two marked intensities one divides the lower intensity by
+the gain in intensity from adding one dimension. The gain can vanish
+even as the reference measure evolves. We show that a point loses all
+its surviving mass by the first time this happens. The same estimate,
+in a stronger form, will give uniqueness.
+
+Let $\nu_0$ be a finite measure on a measurable space $E$. Take a
+measurable row $f=(u,g)$ of norm one, with $u$ of length $k\ge1$ and
+$g$ scalar, over $\C$. One can arrange this normalization by absorbing
+the squared row norm into the measure and discarding zero rows. Write
+\[
+ M=\int f^*f\dd\nu,\quad G=\int u^*u\dd\nu,\quad
+ c=G^{-1}\int u^*g\dd\nu,\quad r=g-uc,\quad h=\int |r|^2\dd\nu .
+\]
+When $M$ is positive definite, $\det M=h\det G$ and
+$fM^{-1}f^*=p+|r|^2/h$, where $p=uG^{-1}u^*$. Subscripts on these
+quantities indicate the measure $\nu_t$. Consider
+\begin{equation}\label{eq:singular-flow}
+ B_t=h_t p_t,\qquad v_t=\frac{B_t}{|r_t|^2},\qquad
+ S_t(x)=\exp\left(-\int_0^t v_s(x)\dd s\right),\qquad
+ \dd\nu_t=S_t\dd\nu_0 .
+\end{equation}
+At $r_t=0$ put $v_t=\infty$, since then $u\ne0$. We take
+$e^{-\infty}=0$.
+
+\begin{theorem}\label{thm:flow}
+Suppose $M_0$ is positive definite and $\nu_0\{r_0=0\}=0$.
+Equation \eqref{eq:singular-flow} has a unique maximal measurable
+solution with positive definite $M_t$, on $0\le t<T$ for some
+$0<T\le\infty$. On this interval
+\begin{equation}\label{eq:flow-loss}
+ h_t=h_0e^{-kt},\qquad
+ \nu_t\{r_t=0\}=0,\qquad
+ \lim_{t\uparrow T}e^{-kt}\det G_t=0 .
+\end{equation}
+If $T<\infty$, $G_t$ has a singular limit there. For $\nu_0$-almost
+every $x$, $S_t(x)$ is locally absolutely continuous, with
+$-\partial_t S_t(x)=v_t(x)S_t(x)$ almost everywhere, using $0\cdot
+\infty=0$. For data depending measurably on a parameter, with $\nu_0$
+a finite measure kernel, $T$ is measurable and $S_t(x)$ is jointly
+measurable in the parameter, $t$ and $x$ on $t<T$.
+\end{theorem}
+
+\begin{proof}
+We first derive estimates for any solution, then prove uniqueness
+and construct the solution by approximation. On a compact time
+interval where $G_t\ge\gamma I$ and $h_t\ge h_*>0$, $c_t$ and $B_t$
+are bounded. Also, for some $\rho,b>0$,
+\begin{equation}\label{eq:flow-near}
+ |r_t(x)|\le\rho\quad\Longrightarrow\quad B_t(x)\ge b .
+\end{equation}
+Indeed $1\le |r_t|+(1+\norm{c_t})\norm{u}$ and
+$G_t\le\nu_0(E)I$. Throughout, constants in such estimates may depend
+on the indicated bounds and the initial data.
+
+\subsection*{Loss of mass and regularity}
+The measures decrease, so both $G_t$ and $h_t$ decrease, the latter
+by least squares. Thus the preceding bounds hold on every compact
+subinterval of existence. The measures are left continuous by
+monotone convergence of the integrated rates. A possible right jump
+at $a$ is supported on $\{g-uc_{a+}=0\}$. Indeed the right limits of
+all moments exist, and at any other point $v_s$ stays bounded just
+to the right of $a$. Hence $g-uc_{a+}$ is orthogonal to the entries
+of $u$ also under $\nu_a$. This gives $c_{a+}=c_a$ and $h_{a+}=h_a$.
+In particular $c$ and $h$ are continuous.
+
+For $s<t$ the normal equations give
+\begin{align}
+ h_s-h_t
+ &=\int |r_s|^2\dd(\nu_s-\nu_t)
+       +(c_s-c_t)^*G_t(c_s-c_t) \label{eq:flow-fit}\\
+ &\le \int |r_t|^2\dd(\nu_s-\nu_t).\notag
+\end{align}
+Sum the lower and upper integral bounds over partitions of $[s,t]$
+of vanishing mesh. Both sums converge to
+\begin{equation}\label{eq:flow-energy}
+ h_s-h_t=\int_s^t\int |r_z|^2 v_z\dd\nu_z\dd z
+          \le k\int_s^t h_z\dd z ,
+\end{equation}
+where the product is zero at a residual zero. Here are details for
+the equality, since integrability of the initial rate is not assumed.
+For each $x$, the sums weight the losses of $S_z(x)$ by the continuous
+function $|r_z(x)|^2$ at one end of each interval. As long as the
+integrated rate is finite, the loss has density $v_z S_z$. This
+remains true up to the limiting time from the left by monotone
+convergence. The only possible additional loss is a right jump to
+zero when every further integral is infinite. Its weight is zero by
+continuity of $r$ and boundedness of $B$. The sums are bounded by
+$\sup_z|r_z(x)|^2$, uniformly bounded in $x$, so dominated convergence
+and Tonelli give the equality. The inequality uses $\int p_z\dd\nu_z=k$.
+
+By \eqref{eq:flow-fit} and \eqref{eq:flow-energy},
+$\norm{c_t-c_s}\le C\sqrt{t-s}$. If $r_t(x)=0$ at $t>0$, then
+$|r_s(x)|\le C\sqrt{t-s}$ just before $t$. By \eqref{eq:flow-near}
+the integral of $v_s(x)$ diverges there, so $S_t(x)=0$. Thus the
+inequality in \eqref{eq:flow-energy} is equality and $h_t=h_0e^{-kt}$.
+At $x$ with $r_0(x)\ne0$ the survival function is absolutely continuous
+up to the first residual zero, including that endpoint by integration
+of its loss density, and vanishes thereafter. In particular the mass
+$\nu_t(E)$ is continuous. Testing $r_s$ against $u$ and applying
+Cauchy--Schwarz gives the sharper estimate
+\begin{equation}\label{eq:flow-little}
+ \norm{c_t-c_s}
+ \le \gamma^{-1}\left\|\int u^*r_s\dd(\nu_t-\nu_s)\right\|
+ \le C\sqrt{(t-s)(\nu_s(E)-\nu_t(E))}=o(\sqrt{t-s})
+\end{equation}
+uniformly on compact intervals.
+
+\subsection*{Uniqueness}
+Compare solutions numbered $1,2$ agreeing at time $a$. Restart
+\eqref{eq:singular-flow} with measure $\nu_a$ and denote the two
+survival factors from $a$ by $S^1_{a,t},S^2_{a,t}$. The two values
+of $h$ coincide. With $\ell=t-a$, put
+\[
+ D=\sup_{0<\ell\le\delta}
+ \left(\norm{G^1_t-G^2_t}+
+             \frac{\norm{c_t^1-c_t^2}}{\sqrt\ell}\right)<\infty .
+\]
+Linearly interpolate the paths $G,c$ with parameter $\theta\in[0,1]$
+and compute $r,B$ from the interpolants and the common $h$. The bounds
+including \eqref{eq:flow-near} hold uniformly. Given $\eta>0$ we can
+take $\delta$ so small that $\norm{c_z-c_y}\le\eta\sqrt{|z-y|}$ for
+all interpolants on $[a,a+\delta]$, by \eqref{eq:flow-little}.
+
+At fixed $x,t$ set
+\[
+ F=\int_a^t\frac{B_z}{|r_z|^2}\dd z,\qquad
+ m=\min_{a\le z\le t}|r_z|,\qquad q=m/\sqrt\ell .
+\]
+If $q\le1$, start at a minimizer and move a distance $\ell/2$ in
+whichever direction permits it. At distance $y$ the residual has
+modulus at most $m+\eta\sqrt y\le\rho$ for small enough $\delta$.
+For $\eta$ sufficiently small this gives
+\[
+ F\ge b\int_0^{\ell/2}\frac{\dd y}{(m+\eta\sqrt y)^2}
+ \ge 4\log(1/q)-C .
+\]
+Indeed one may integrate from $(m/\eta)^2$ when this is below
+$\ell/2$, using denominator $4\eta^2y$. In particular $e^{-F}$ is
+continuous in $\theta$ even where $m=0$, with value zero there.
+
+For $m>0$, differentiation gives
+$|\partial_\theta B_z|\le C D B_z$ by the inverse matrix formula,
+and $|\partial_\theta r_z|\le D\sqrt\ell$. Hence
+\[
+ |\partial_\theta e^{-F}|\le C D(1+q^{-1})F e^{-F}.
+\]
+The factor $1+|r_t^1|/\sqrt\ell$ is at most $1+q+2\eta$ by comparison
+through $r_a$. For $q\le1$ we have $Fe^{-F}\le C e^{-F/2}\le Cq^2$,
+and for $q\ge1$ we have $F\le C/q^2$. It follows that
+\[
+ (1+|r_t^1|/\sqrt\ell)|\partial_\theta e^{-F}|
+ \le \frac{CD}{1+q}
+ \le \frac{C'D}{1+|r_a|/\sqrt\delta},
+\]
+using $|r_a|\le m+\eta\sqrt\ell$. The last bound is independent
+of $\theta$. It bounds the corresponding weighted difference between
+the two survival factors as well, since $e^{-F}$ vanishes on the
+closed set $\{m=0\}$ and the derivative estimate applies on each
+complementary interval.
+
+Since $\nu_a\{r_a=0\}=0$, integration gives, uniformly in $t$,
+\[
+ \int (1+|r_t^1|/\sqrt\ell)
+ |S^2_{a,t}-S^1_{a,t}|\dd\nu_a\le o(1)D
+ \qquad(\delta\downarrow0).
+\]
+The first term controls the difference of the Grams. The second
+controls the scaled coefficient difference, since
+\[
+ G_t^2(c_t^2-c_t^1)=\int u^*r_t^1(S^2_{a,t}-S^1_{a,t})\dd\nu_a .
+\]
+Thus $D\le o(1)D$, forcing agreement for small $\delta$. Continuity
+and restarting give uniqueness throughout any common interval.
+
+\subsection*{Construction}
+Replace $|r_t|^2$ in the denominator by $|r_t|^2+\varepsilon$,
+$\varepsilon>0$, and freeze the path at the first time $\tau_\varepsilon$
+when $\lambda_{\min}(G_t)=\gamma$, for fixed
+$0<\gamma<\lambda_{\min}(G_0)$. Use $\tau_\varepsilon=\infty$ if
+there is no such time. For existence before freezing, replace $G$
+in the inverse formulas by the matrix obtained by raising its
+eigenvalues below $\gamma$ to $\gamma$. This operation is the metric
+projection in the Frobenius norm onto $\{A\ge\gamma I\}$. The resulting
+regularized rate is a bounded Lipschitz function of the density
+$0\le S\le1$ in the supremum norm, uniformly in $x$. Here $h$ is
+still computed as the integral of the squared residual. Iterating
+the exponential equation from $1$ converges uniformly on bounded
+time intervals, since each difference is bounded by a constant
+times the time integral of the preceding supremum difference.
+This also proves uniqueness before freezing.
+
+On any fixed horizon $L$, before freezing, differentiation and
+orthogonality give
+\[
+ 0\le -h'_t=\int\frac{|r_t|^2B_t}{|r_t|^2+\varepsilon}\dd\nu_t
+ \le kh_t .
+\]
+Thus $h_t\ge h_0e^{-kL}$ and \eqref{eq:flow-fit} gives the same
+$1/2$-H\"older bound for $c$ uniformly in $\varepsilon$, also after
+freezing. We claim that
+\begin{equation}\label{eq:flow-thin}
+ \lim_{d\downarrow0}\limsup_{\varepsilon\downarrow0}
+ \sup_{0\le t\le L}\nu_t^\varepsilon\{|r_t^\varepsilon|\le d\}=0 .
+\end{equation}
+It suffices to consider $t\le\tau_\varepsilon$. For $t\ge\alpha>0$
+and $d$ small, on the indicated set the survival factor is at most
+\[
+ \exp\left(-b\int_0^\alpha
+        \frac{\dd y}{(d+C\sqrt y)^2+\varepsilon}\right)
+\]
+provided $\alpha$ is small enough for \eqref{eq:flow-near}. This
+bound vanishes in the indicated limits. For $t<\alpha$ use instead
+$\nu_0\{|r_0|\le d+C\sqrt\alpha\}$ and then let $\alpha\downarrow0$.
+This proves \eqref{eq:flow-thin}. On the complement of that set at
+time $t$, rates are at most $C'/d^2$ for a further time of order
+$d^2$ by the same H\"older bound, with rate zero after freezing.
+Consequently mass losses over short intervals are uniformly small
+along any sequence $\varepsilon\downarrow0$, and all entries of
+$M_t^\varepsilon$ are equicontinuous.
+
+By compactness take a subsequence along which the moments converge
+locally uniformly and $\tau_\varepsilon\to\tau\in[0,\infty]$.
+The limit moments are constant after $\tau$ if finite, with
+$\lambda_{\min}(G_\tau)=\gamma$, so $\tau>0$. On $0\le t\le\tau$
+with $t$ finite they solve the original equation. Indeed the
+coefficients converge uniformly on $[0,t]$. At any $x$ where the
+limiting residual stays nonzero on this interval, the regularized
+integrals up to $t\wedge\tau_\varepsilon$ converge directly. If a
+zero occurs at positive time, the limiting integrated rate diverges
+by the H\"older estimate, and Fatou's lemma on $[0,t)$ gives
+convergence of survival to zero. Initial zeros form a null set.
+Dominated convergence now identifies all the limiting moments.
+
+On any solution $G_s-G_t$ is positive definite for $s<t$.
+Indeed in each nonzero direction $w$, $\{|uw|>0\}$ has positive
+$\nu_s$-mass and the rate there is strictly positive. Thus a limit
+above reaches the threshold for the first time at $\tau$ if finite.
+By uniqueness all subsequential limits, including the stopping
+times, coincide. We have convergence along the full sequence.
+Taking $\gamma=2^{-j}\lambda_{\min}(G_0)$ for $j\ge1$ gives compatible
+solutions whose stopping times increase to $T$. If $T$ is finite,
+monotonicity gives a limiting $G$ with least eigenvalue zero, precluding
+extension. This proves maximality and the last limit in
+\eqref{eq:flow-loss}, also immediate when $T=\infty$.
+
+Finally the regularized iterations are jointly measurable by kernel
+integration. Their threshold times are measurable by continuity and
+monotonicity of the least eigenvalue. Taking $\varepsilon=1/n$, the
+convergence just proved gives measurable stopped moments and stopping
+times for each $j$, hence measurable $T$ and moments on $t<T$.
+Equation \eqref{eq:singular-flow} gives the asserted joint measurability
+of survival.
+\end{proof}
+
+\begin{corollary}\label{cor:flow-global}
+If every nonzero linear combination of the entries of $f$ vanishes
+only on a $\nu_0$-null set, then $T=\infty$. This applies to
+$(1,x,\ldots,x^k)$ after normalization for an atomless base measure
+on $\C$ with finite moments through order $2k$.
+\end{corollary}
+
+\begin{proof}
+At a finite endpoint the decreasing measures have a limit dominated
+by $\nu_0$ with mass at least $h_0 e^{-kT}$, since
+$h_t\le\int|g|^2\dd\nu_t\le\nu_t(E)$. Its Gram would be positive
+definite. For the polynomial rows the hypothesis follows from
+finiteness of the zero set of each nonzero polynomial.
+\end{proof}
+
+\begin{remark}
+Finite collapse can occur with three atoms of unit mass and rows
+$(1,1)/\sqrt2$, $(1,-1)/\sqrt2$, $(0,1)$. The first two masses stay
+equal by symmetry and the third remains one. Thus $c_t=0$ and
+$G_t=h_t-1=2e^{-t}-1$, giving $T=\log 2$.
+\end{remark}
+
+
+\section{Balancing the parent and child laws}\label{sec:balancing}
+
+A coupling that deletes one point can be far from unique. To make the
+choice depend only on the two laws and the allowed deletions, we maximize
+the conditional entropy of the deletion label. A difficulty is that a
+label may have to receive zero mass even when its child has positive
+probability. We prove convergence of proportional fitting without first
+identifying these zeros.
+
+Let $Q$ and $P$ be probability measures on arbitrary measurable spaces
+$\mathsf Y$ and $\mathsf X$, respectively. Each of the $m$ labels gives
+a measurable child map $X_i$ from $\mathsf Y$ to $\mathsf X$. For
+deletion, $X_i(Y)=Y_{-i}$. Allow any nonempty set $A(Y)$ of available
+labels, with each event $\{i\in A(Y)\}$ measurable. By default all
+labels are available. A rule $V$ is a measurable probability vector
+supported on $A(Y)$. Write
+\[
+ \pi(V)(dY,\{i\})=V_i(Y)\,Q(dY),\qquad X(Y,i)=X_i(Y).
+\]
+The rule is feasible if $X$ has law $P$ under $\pi(V)$. Its entropy is
+\[
+ \mathcal H(V)=-\int \sum_i V_i\log V_i\dd Q,
+ \qquad 0\log 0=0 .
+\]
+Labels are distinguished even if they give the same child.
+
+Start with $W^{(0)}$ uniform on $A(Y)$. At step $k$ let
+$\pi_k=\pi(W^{(k)})$ and let $R_k$ be the law of $X$ under $\pi_k$.
+Correct the child law by multiplying by $h_k(X)$, then restore the
+parent law by normalizing each row,
+\begin{equation}\label{eq:balancing}
+ \begin{gathered}
+ h_k=\frac{dP}{dR_k},\qquad
+ Z_k(Y)=\sum_i W_i^{(k)}(Y)h_k(X_i(Y)),\\
+ W_i^{(k+1)}(Y)=\frac{W_i^{(k)}(Y)h_k(X_i(Y))}{Z_k(Y)} .
+ \end{gathered}
+\end{equation}
+
+\begin{theorem}\label{thm:balancing}
+If a feasible rule exists, the iteration is well defined up to null
+sets. There is a unique entropy maximizer $W$ among feasible rules up
+to $Q$-null sets. With $\pi_*=\pi(W)$,
+\[
+ \KL(\pi_*\Vert\pi_k)\longrightarrow 0,\qquad
+ \int\sum_i|W_i^{(k)}-W_i|\dd Q\longrightarrow 0 .
+\]
+The errors $a_k=\KL(P\Vert R_k)$ are nonincreasing and satisfy
+$\sum_{k\ge0}a_k\le\log m-\mathcal H(W)$. For every feasible $V$,
+$\pi(V)\ll\pi_*$.
+\end{theorem}
+
+\begin{proof}
+The rules form a bounded closed convex subset of $L^2(Q)^m$, hence
+are weakly compact. Feasibility imposes weakly closed linear constraints
+by testing the child law against bounded measurable functions. Entropy
+is norm continuous by uniform continuity of the entropy function on the
+simplex. Concavity then gives weak upper semicontinuity. Existence and
+uniqueness follow by compactness and strict concavity.
+
+\smallskip
+\noindent\emph{Marginal errors.}
+Write $D_k(V)=\KL(\pi(V)\Vert\pi_k)$ for feasible $V$. Initially
+$\pi(V)\le m\pi_0$, so $P\le mR_0$ and
+\[
+ D_0(V)=\int\log |A(Y)|\dd Q-\mathcal H(V).
+\]
+Suppose $D_k(V)$ is finite for all feasible $V$ and $P\le m R_k$.
+Choose $0\le h_k\le m$ and form $\tau_k=h_k(X)\pi_k$.
+This probability has child law $P$ and parent law $Z_k Q$.
+Since $h_k>0$ $P$-almost everywhere, $\pi(V)\ll\tau_k$.
+Thus $0<Z_k\le m$ $Q$-almost everywhere, and
+$\pi_{k+1}=\tau_k/Z_k\ge\tau_k/m$ gives $P\le mR_{k+1}$.
+Factoring the densities through the two corrections gives
+\begin{equation}\label{eq:balancing-descent}
+ D_k(V)=a_k+\KL(\pi(V)\Vert\tau_k)
+       =a_k+\KL(Q\Vert Z_kQ)+D_{k+1}(V).
+\end{equation}
+Indeed the log density ratios of the corrections are $\log h_k(X)$
+and $-\log Z_k(Y)$, whose integrals under $\pi(V)$ use the prescribed
+marginals. Each term is a relative entropy, so finiteness propagates.
+Taking $V=W$ gives the claimed sum bound. By data processing,
+\[
+ a_{k+1}\le\KL(\tau_k\Vert\pi_{k+1})
+ =\KL(Z_kQ\Vert Q)\le\KL(\tau_k\Vert\pi_k)=a_k .
+\]
+Consequently $k a_k\to0$ by summability.
+
+\smallskip
+\noindent\emph{Accumulated corrections.}
+To pass from the child law to the rule, put
+$f_k=\sum_{j<k}\log h_j$, with $\log 0=-\infty$.
+On $[0,m]$ we have
+$t\log^2 t\le C_m(t\log t-t+1)$ by continuity of the ratio at
+$0$ and $1$. Integrating against $R_j$ at $t=h_j$ gives
+$\|\log h_j\|_{L^2(P)}^2\le C_m a_j$. Hence
+\[
+ \|f_k\|_{L^2(P)}\le
+ \Big(C_m k\sum_{j<k}a_j\Big)^{1/2},
+ \qquad f_k\le k\log m .
+\]
+By the recursion, on available labels
+$W_i^{(k)}=\exp(f_k(X_i)-L_k)$, where
+$L_k=\log\sum_{i\in A(Y)}\exp f_k(X_i)$.
+This normalizer is integrable since
+\[
+ \sum_i W_i f_k(X_i)\le L_k\le(k+1)\log m ,
+\]
+with zero weights omitted and the lower bound integrable by feasibility.
+Subtracting the row entropy of $W^{(k)}$ from $L_k$ gives
+$\sum_i W_i^{(k)} f_k(X_i)$. Thus $f_k$ is integrable also under
+$R_k$, using its upper bound.
+
+For $k\ge1$, $R_k$ is equivalent to $P$ since $\pi_k$ is equivalent
+to $\tau_{k-1}$. Put $r=dR_k/dP$. Integrating the logarithm of the
+rule first under $\pi_*$ and then under $\pi_k$ gives
+\begin{equation}\label{eq:balancing-gap}
+ D_k(W)=\mathcal H(W^{(k)})-\mathcal H(W)
+                 +\int(r-1)f_k\dd P .
+\end{equation}
+Here $\int(r-1-\log r)\dd P=a_k$. On $0<r\le2$,
+$(r-1)^2\le C(r-1-\log r)$, while on $r>2$,
+$r-1\le C(r-1-\log r)$. Cauchy--Schwarz on the first region and
+the upper bound on $f_k$ on the second give
+\[
+ \int(r-1)f_k\dd P\le
+ C_m\big(\sqrt{k a_k}+k a_k\big)=o(1).
+\]
+
+Every weak limit point is feasible since
+$R_k\to P$ in total variation by Pinsker's inequality. Weak sequential
+compactness and upper semicontinuity therefore give
+$\limsup_k\mathcal H(W^{(k)})\le\mathcal H(W)$.
+By \eqref{eq:balancing-gap}, $D_k(W)\to0$, and Pinsker's
+inequality gives the asserted integrated convergence. Finally,
+\eqref{eq:balancing-descent} implies
+$D_k(V)-D_k(W)=\mathcal H(W)-\mathcal H(V)$. If a $\pi_*$-null
+event had positive $\pi(V)$-mass, testing this event and its complement
+would force $D_k(V)\to\infty$, a contradiction.
+\end{proof}
+
+\begin{remark}
+Take two equiprobable parents with respective lists of children
+$(a,b)$ and $(b,b)$, and prescribe equal masses at $a$ and $b$.
+The first parent must choose $a$. If $t_k$ is its probability of
+choosing $b$ at step $k$, then $h_k(a)=1/(1-t_k)$ and
+$h_k(b)=1/(1+t_k)$. Thus $t_{k+1}=t_k/(1+2t_k)$ and
+$t_k=1/(2k+2)$. The forced zero is attained only in the limit.
+\end{remark}
+
+
+\subsection{An unbounded number of possible deletions}
+Suppose a parent has $n$ points and its child may have $n$ or $n-1$.
+One can do nothing or delete one point. There need be no deterministic bound on $n$. This is the situation when we restrict a process and its reduced Palm process to a compact window. The point on which the two processes differ may lie outside the window.
+
+\begin{proposition}\label{prop:palm}
+Let $Q$ be a law on finite simple configurations on a standard Borel space and suppose $\E_Q e^{c|Y|}<\infty$ for some $c>0$. If a prescribed law $P$ is attainable by deleting at most one point, iteration~\eqref{eq:balancing} from the uniform rule on these $|Y|+1$ choices converges as in Theorem~\ref{thm:balancing}, with $\log m$ in the sum bound replaced by $\E_Q\log(|Y|+1)$.
+\end{proposition}
+\begin{proof}
+Order points measurably. Take the product of the weakly compact rule spaces on the strata $\{|Y|=n\}$ of positive mass. The product is sequentially compact by diagonal extraction. The tails of the integrals of bounded tests are uniformly small, and the entropy tails are bounded by those of $\log(|Y|+1)$. Thus feasibility and the upper semicontinuity argument still apply.
+
+Write $s=|X|$ for the child size. We have
+\[
+  h_j(X)\le s+j+2 .
+\]
+For $j=0$ this follows by comparing a feasible rule to the uniform one, since $|Y|\le s+1$. Inductively $Z_j(Y)\le |Y|+j+2$, so the rescaled law $\tau_j/Z_j$ has child marginal at least $P(dX)/(s+j+3)$. Positivity and the entropy identities in \eqref{eq:balancing-descent} are justified as before by the chain rule. All upper logarithmic bounds are integrable since the count under $P$ and under each $R_j$ is stochastically bounded by $|Y|$ under $Q$.
+
+We give the details of the change to the accumulated score estimate. One can take $C_m=C(1+\log m)$ in the inequality for $t\log^2 t$, by splitting at $t=3$. On $s\le k$, for all $j<k$ integrate that inequality with $m=2k+2$. On $s>k$ use the absolute constant for $t\le1$, and for $t>1$ use $\log t\le\log(s+k+2)$ under $P$. The latter squared integral on this tail is exponentially small in $k$. Consequently
+\[
+ \norm{f_k}_{L^2(P)}^2\le C' k\log(k+2),\qquad f_k\le k\log(s+k+2)
+\]
+by summability of the $a_j$. These bounds also justify the normalizer and integrability argument preceding \eqref{eq:balancing-gap}. On $r\le2$ use Cauchy--Schwarz as before. On $r>2$ use the upper bound on $f_k$, separating $s\le k$ from the exponentially small tail under $R_k$. Thus
+\[
+ \int(r-1)f_k\dd P\le C''\left(\sqrt{k\log(k+2)a_k}
+                       +k\log(k+2)a_k\right)+o(1).
+\]
+Along a subsequence the right side vanishes, since $\sum a_k<\infty$ and $\sum_{k\ge1}1/(k\log(k+2))=\infty$. Upper semicontinuity along this subsequence gives $D_k(W)\to0$ there, and monotonicity gives the full conclusion. The proof of absolute continuity of every feasible rule with respect to the limit is unchanged.
+\end{proof}
+
+M{\o}ller and O'Reilly \cite[Theorem~1]{mo} prove feasibility for the process and its reduced Palm law under their hypotheses and ask for a construction. On any compact window the count has exponential moments by the Bernoulli representation \cite{hkpv}, since the eigenvalues of the compressed kernel are summable. Proposition~\ref{prop:palm} therefore specifies a particular joint law by a total variation limit on the window. It gives a convergent approximation, without a stopping estimate or consistency of entropy optimizers on different windows. For a finite-rank projection on the full space the reduced Palm space is exactly $V_x$ from \eqref{eq:pin}. There Theorem~\ref{thm:race} gives the direct conditional construction.
+
+
+\section{When can we decide whether to accept a point?}\label{sec:error}
+We return to a fixed base measure. In the clock construction the work lies in evolving a measure. Here we give a second algorithm whose only integrations at any finite step are of explicitly specified functions. The issue is how to stop. An average error bound for a marginal law does not tell us whether to accept the particular point in front of us.
+\sub{Setting}
+Let $\mu$ be an atomless probability measure on $\C$ with all absolute moments finite. Write $p_j$ for the monic orthogonal polynomials and $h_j=\int |p_j|^2\dd\mu$. Give the $j$ points a uniform random order. Their density relative to $\mu^j$ is
+\[
+ P_j(x)=\frac{\prod_{a<b}|x_b-x_a|^2}{j!\prod_{a=0}^{j-1}h_a}.
+\]
+Fix $n\ge1$, put $m=n+1$, $P=P_n$, $Q=P_m$, and let $\ch{i}$ omit entry $i$ of $Y$. For $X=(x_1,\ldots,x_n)$ set
+\[
+ a_X(t)=h_n^{-1}\prod_{j=1}^n|t-x_j|^2,\qquad
+ H(X)=\int a_X(t)\dd\mu(t).\qquad m Q(X,t)=P(X)a_X(t).
+\]
+Monic orthogonality gives $H\ge1$. The last identity gives $\E_P H=m$.
+
+\begin{theorem}\label{thm:error}
+Start from $b_0\equiv 1$. For $Y=(X,t)$ form
+\begin{equation}\label{iter}
+ W_i^{(k)}(Y)=\frac{b_k(\ch{i})}{\sum_{j=1}^m b_k(\ch{j})},\qquad
+ b_{k+1}(X)=\left[\int\frac{a_X(t)}{\sum_{j=1}^m b_k(\ch{j})}\dd\mu(t)\right]^{-1}.
+\end{equation}
+For $\mu^m$-almost every $Y$, $W^{(k)}(Y)$ converges to a strictly positive probability vector $W(Y)$. Its deletion and insertion rules are exact.
+\begin{itemize}\setlength\itemsep{2pt}\setlength\topsep{3pt}
+\item Given $Y\sim Q$, delete $y_i$ with probability $W_i(Y)$. The retained set has law $P$.
+\item Given $X\sim P$, draw $t$ with density $a_X/H(X)$ relative to $\mu$. Accept with probability $W_m(X,t)$ and repeat with fresh randomness until acceptance. Then $X\cup\{t\}$ has law $Q$ as a set.
+\end{itemize}
+The expected number of proposals is $H(X)$ conditionally and $n+1$ on average. The proof gives a stopping test for the classical ensembles. Iteration from one point gives all prefix laws on a single probability space.
+\end{theorem}
+\sub{Idea of the proof}
+Start by deleting uniformly. At each pass, raise the relative weight of every retained configuration that occurs too rarely. The main risk is that some probabilities might go to zero. A strict determinant inequality controls this risk. A comparison of scores on slices then converts convergence of marginal laws into an error bound at the actual spectrum.
+
+\subsection{The price of suppressing a possible deletion}
+A set of possible retained configurations forces a lower bound on the mass of its upper neighbours. We need the size of the excess. The following argument keeps a squared term in the exterior-product proof of domination \cite{lyons,tripathi}.
+
+\sub{The two amplitudes}
+Put $\var_j=p_j/\sqrt{h_j}$, and let $u$ and $v$ be the normalized determinants $\det[\var_{i-1}(x_j)]_{i,j=1}^r/\sqrt{r!}$ for $r=n,m$, respectively. Thus $|u|^2=P$, $|v|^2=Q$. On antisymmetric functions of $n$ variables define
+\[
+ (\trans g)(Y)=\frac1{\sqrt m}\sum_{i=1}^m(-1)^{m+i}\var_n(y_i)g(\ch{i}).
+\]
+This operator has norm at most one. Indeed, take an orthonormal basis of $L^2(\mu)$ containing $\var_0,\ldots,\var_n$. The normalized determinants of distinct basis vectors in fixed order are an orthonormal basis of the antisymmetric subspace, by antisymmetrizing the tensor basis. The map kills those containing $\var_n$ and sends the rest to distinct basis vectors up to sign. In particular $\trans u=v$ and $\trans^*v=u$.
+
+Write $v_i(Y)=(-1)^{m+i}\var_n(y_i)u(\ch{i})/\sqrt m$, so $v=\sum_i v_i$. Define
+\begin{equation}\label{delta}
+ \delta(Y)=\min_{\varnothing\ne I\subseteq\{1,\ldots,m\}}
+       \left|\sum_{i\in I}v_i(Y)\right|^2 .
+\end{equation}
+Then $0<\delta\le Q$ almost everywhere. For any $i\in I$, the coefficient of $y_i^n$ in the sum is a nonzero multiple of $u(\ch{i})$. The other summands have degree at most $n-1$ in $y_i$. A nonzero holomorphic polynomial vanishes on a product-null set by induction, Fubini and atomlessness. There are only finitely many $I$.
+
+\sub{The cut estimate}
+For a symmetric measurable $A\subseteq\C^n$ let $B$ be the event that at least one child $\ch{i}$ belongs to $A$, and $M$ the event that some but not all do. Put $g=\ind_Au$. Since $\trans g$ is supported on $B$,
+\begin{align*}
+ \int_M\delta\dd\mu^m
+ &\le \norm{\ind_Bv-\trans g}_2^2
+ = Q(B)-2P(A)+\norm{\trans g}_2^2
+ \le Q(B)-P(A).
+\end{align*}
+Here $P(A), Q(B)$ denote probabilities. On $M$ the difference inside the norm is precisely the sum of the omitted determinant terms. Applying the inequality to $A=\{f>s\}$ and integrating in $s$ gives
+\begin{equation}\label{slack}
+ \int Q\max_i f(\ch{i})\dd\mu^m-\int P f\dd\mu^n
+ \ \ge\ \int\delta\,\osc_i f(\ch{i})\dd\mu^m,
+\end{equation}
+where $\osc$ is maximum minus minimum. First take bounded symmetric $f$, then truncate whenever $f$ is integrable under $P$ and each child law under $Q$.
+
+\sub{Why strictness is useful}
+The measure $\delta\dd\mu^m$ can assign very little mass to configurations near zeros of the determinant sums. It is still equivalent to $\mu^m$. This will suffice to control score differences in probability without a uniform positive lower bound on deletion probabilities.
+
+\subsection{Two estimates for the iterates}
+For a finite real symmetric score $f$ on $n$ points, write
+\[
+ w_i(f;Y)=\frac{\exp f(\ch{i})}{\sum_j\exp f(\ch{j})},\qquad
+ R_f(X)=m\int Q(X,t)\,w_m(f;X,t)\dd\mu(t).
+\]
+Symmetry shows that $R_f$ is the retained density. We want $R_f=P$. Write $f_k=\log b_k$, $R_k=R_{f_k}$ and $W^{(k)}=w(f_k)$. Formula \eqref{iter} is proportional fitting on the relation $X\subset Y$. Indeed $R_k/P=\int a_X(t)W_m^{(k)}(X,t)\dd\mu(t)=b_k/b_{k+1}$, so
+\begin{equation}\label{ipf}
+ f_{k+1}-f_k=\log(P/R_k)\qquad \mu^n\text{-almost everywhere}.
+\end{equation}
+The formula for $b_{k+1}$ applies even at collisions. Indeed
+\[
+ H(X)^{-k}\le b_k(X)\le m^k.
+\]
+For the lower bound, the denominator in \eqref{iter} contains $b_k(X)$, so $b_{k+1}\ge b_k/H$. For the upper bound, the denominator is at most $m^{k+1}$ and $H\ge1$. Since $H$ is a polynomial in the real and imaginary parts and the measures have all moments, all finite iterates $f_k$ are integrable under the laws in \eqref{slack}. They are continuous by induction and dominated convergence on compact sets of $X$.
+
+\sub{Descent}
+For scores integrable under $P$ and the child laws of $Q$, consider
+\[
+ \loss(f)=\int Q(Y)\log\left(\sum_i e^{f(\ch{i})}\right)\dd\mu^m(Y)
+          -\int Pf\dd\mu^n.
+\]
+By \eqref{slack}, $\loss(f)\ge\int\delta\,\osc_i f(\ch{i})\dd\mu^m\ge0$.
+For $d=f_{k+1}-f_k$, the change of the first integral is at most
+\[
+ \int Q\left(\sum_i W_i^{(k)}e^{d(\ch{i})}-1\right)\dd\mu^m
+ =\int R_k e^d\dd\mu^n-1=0,
+\]
+by $\log x\le x-1$. Hence $\loss(f_{k+1})\le\loss(f_k)-\KL(P\Vert R_k)$, where $\KL(P\Vert R)=\int P\log(P/R)\dd\mu^n$. Since $\loss(0)=\log m$,
+\begin{equation}\label{bounds}
+ \sum_{k\ge0}\int(\sqrt P-\sqrt{R_k})^2\dd\mu^n\le\log m,
+ \qquad \int\delta\,\osc_i f_k(\ch{i})\dd\mu^m\le\log m.
+\end{equation}
+The first bound uses $-\log x\ge 2(1-\sqrt x)$. It implies $\norm{R_k-P}_1\to0$ by Cauchy--Schwarz. In fact the best of the first $K$ retained laws has total variation error at most $\sqrt{(\log m)/K}$.
+
+\sub{Why both bounds matter}
+A small marginal error alone need not identify a deletion rule. The second bound controls the spread of the scores of competing children. Since $\delta>0$ almost everywhere, their spread is bounded in $\mu^m$-probability uniformly in $k$. For example, the probability of spread above $L$ is at most $\mu^m\{\delta<\eta\}+(\log m)/(\eta L)$ for every $\eta>0$.
+
+Apply Theorem~\ref{thm:balancing} on unordered configurations, using any fixed measurable labeling of each parent. Feasibility follows from Theorem~\ref{thm:race}. Thus $W^{(k)}$ converges in $L^1(Q)$ to the unique entropy maximizing rule $W$. Along a subsequence the convergence holds $\mu^m$-almost everywhere since $Q>0$ almost everywhere. Moreover $W_i>0$ almost everywhere for every $i$. Indeed, on the event of a zero the oscillation of the scores tends to infinity along this subsequence, contradicting Fatou's lemma and \eqref{bounds} if the event has positive measure.
+\subsection{Comparing scores at the same configuration}
+\sub{A comparison inequality}
+Take two finite symmetric scores $f,g$, put $p=w(f;Y)$, $q=w(g;Y)$ and $D=f-g$. Choose any real $c$. Write $\psi(X)=\clip(D(X)-c,-1,1)$ for truncation to $[-1,1]$, $\psi_i=\psi(\ch{i})$, and $d=\osc_i\psi_i$. Then
+\begin{equation}\label{compare}
+ \sum_i(p_i-q_i)\psi_i
+ =\sum_{i<j}(p_i q_j-p_j q_i)(\psi_i-\psi_j)
+ \ \ge\ \tfrac13(\min_i q_i)^2 d^2 .
+\end{equation}
+All pair terms are nonnegative since $p_i/q_i$ is proportional to $e^{D(\ch{i})}$. For indices $a,b$ maximizing and minimizing $D(\ch{i})$, respectively, $p_a\ge q_a$ and
+\[
+ p_aq_b-p_bq_a=p_aq_b(1-e^{D(\ch{b})-D(\ch{a})})
+ \ge (\min_i q_i)^2(1-e^{-d}).
+\]
+Use $1-e^{-d}\ge d/(1+d)\ge d/3$ for $0\le d\le2$. Multiplying \eqref{compare} by $Q$ and integrating gives
+\begin{equation}\label{weighted}
+ \int \om_g\,d^2\dd\mu^m\le3\norm{R_f-R_g}_1,\qquad
+ \om_g(Y)=Q(Y)\big(\min_i w_i(g;Y)\big)^2 .
+\end{equation}
+
+\sub{Fixing the additive constant}
+Take $c$ to be a median of $D$ under $\mu^n$. For independent $X,X'\sim\mu^n$, conditioning on $X$ gives
+\begin{equation}\label{path}
+ \int|\psi|\dd\mu^n\le2\E|\psi(X)-\psi(X')|\le 2n\int d\,d\mu^m .
+\end{equation}
+Indeed, with probability at least $1/2$, $\psi(X')$ is on the opposite side of zero, including zero. Replace the coordinates of $X$ one at a time by those of $X'$. Each consecutive pair consists of two children of an iid $m$-tuple, up to permutation.
+\sub{Existence and uniqueness of a finite score}
+Apply these bounds with $f=f_\ell$, $g=f_k$. Uniformly in $k$, $\mu^m\{\om_{f_k}<\eta\}\to0$ as $\eta\downarrow0$, since $Q>0$ almost everywhere and $\min_i W_i^{(k)}\ge e^{-\osc_i f_k(\ch{i})}/m$ by \eqref{bounds}. Splitting at $\om_{f_k}=\eta$ in \eqref{weighted} proves $\int d\,d\mu^m\to0$ as $k,\ell\to\infty$. By \eqref{path}, choose a subsequence with adjusted scores $F_j=f_{k_j}-c_j$, taking $c_1=0$ and $c_{j+1}-c_j$ a median of $f_{k_{j+1}}-f_{k_j}$, such that
+\[
+ \int \min(1,|F_{j+1}-F_j|)\dd\mu^n\le 2^{-j}.
+\]
+The clipped differences are absolutely summable almost everywhere. Only finitely many differences can have magnitude at least one, so $F_j$ converges almost everywhere to a finite symmetric $f_*$.
+
+Constants cancel in $w$. Thus $W^{(k_j)}\to w(f_*)=:W$ almost everywhere and $R_{f_*}=P$ by dominated convergence in $L^1$ and \eqref{bounds}. If two finite scores solve this equation, \eqref{weighted} and \eqref{path} show that their difference is constant almost everywhere. This limit is the entropy maximizer already obtained, by uniqueness of the limit in measure. This proves uniqueness within the score representation. Comparing $f_*$ to $f_k$ in the same estimates now gives $W^{(k)}\to W$ in measure, since the normalized exponentials are unchanged by the median shift.
+
+\subsection{A bound at the points we have sampled}
+Here is a finite test using only $g=f_k$, $P$ and $Q$. Its purpose is to avoid deciding a random comparison on the basis of a small average error. For a subtuple $s$ of $Y$ of length $0\le r\le n$, set $\mu^0$ equal to unit mass and define
+\[
+ e_s=\int |R_g(s,z)-P(s,z)|\dd\mu^{n-r}(z),\quad
+ L_s=\left(\int Q(s,z)^2\dd\mu^{m-r}(z)\right)^{1/2}.
+\]
+Compute from shorter to longer subtuples, starting with the empty tuple. Let $s_{-j}$ omit entry $j$ of $s$. Define
+\begin{align}
+ E_s&=\frac1{k+1}+\frac{m-r}{m}e_s
+             +L_s\sum_{j=1}^r\sqrt{U_{s_{-j}}}, \nonumber\\
+ T_s&=\left(7\int\frac{E_s}{E_s+\om_g(s,z)}\dd\mu^{m-r}(z)\right)^{1/2},\label{cert}\\
+ U_\varnothing&=\min(1,2nT_\varnothing),\qquad
+ U_s=\min\big(1,T_s+\min_{1\le j\le r} U_{s_{-j}}\big)\quad(r>0).\nonumber
+\end{align}
+\textbf{Bound.} For $\mu^m$-almost every $Y$, simultaneously for all $k$,
+\begin{equation}\label{result}
+ \norm{W^{(k)}(Y)-W(Y)}_1\le 2\max_{1\le i\le m} U_{\ch{i}}=:B_k(Y),
+ \qquad B_k(Y)\longrightarrow0 .
+\end{equation}
+
+\sub{Proof of the bound}
+Use \eqref{compare} with $f=f_*$ and $g=f_k$, with one median $c$ for all slices. We claim $J_s:=\int |\psi(s,z)|\dd\mu^{n-r}(z)\le U_s$. All slice statements hold almost everywhere by Fubini. Hold the first $r$ coordinates fixed at $s$ and integrate \eqref{compare} against $Q(s,z)\dd\mu^{m-r}(z)$. Each term with $i>r$ integrates to $m^{-1}\int(P-R_g)\psi$ on the $s$ slice, since $R_{f_*}=P$. For $i\le r$ its absolute integral is at most $L_s\sqrt{J_{s_{-i}}}$ by Cauchy--Schwarz and $|\psi|^2\le|\psi|$.
+
+Induction therefore gives $\int \om_g d^2\le3 E_s$ on this slice, also for $r=0$. Since $d^2\le4$, Cauchy--Schwarz with weight $E_s+\om_g$ gives $\int d\le T_s$. For $r=0$ apply \eqref{path}. Otherwise compare any free deletion with a fixed deletion $j\le r$. The two $\psi$ values differ by at most $d$, hence $J_s\le T_s+J_{s_{-j}}$. This proves the claim.
+
+At $r=n$ there is no integration in $J_s$. If all child bounds are below one, the centered score differences themselves are bounded by their largest bound. The normalized exponential map is $2$-Lipschitz from $\ell^\infty$ to $\ell^1$, by differentiating along a segment. Otherwise the trivial bound two suffices. This proves the inequality in \eqref{result}.
+
+\sub{Why the bound vanishes}
+By \eqref{bounds} and Fubini, for almost every $s$ the squared Hellinger integrals on its slice tend to zero. The slice masses are bounded since $R_k\le m\int Q(\cdot,t)\dd\mu(t)$, so $e_s\to0$. First use the subsequence constructed above. On almost every slice, $\om_{f_{k_j}}\to Q(\min_i W_i)^2>0$ almost everywhere. Induction in $r$ and dominated convergence in \eqref{cert} give $E_s,T_s,U_s\to0$ along that subsequence.
+
+To treat the full sequence, we next compare two finite iterates on the same slices.
+
+\subsection{From the bound to exact sampling}
+\sub{Full sequence}
+Fix $k$ and compare $f_\ell$ to $g=f_k$, with the median of $f_\ell-g$ chosen separately for each pair. On a common set of full measure, for each of the finitely many slices of $Y$ the error $e_s(f_\ell)$ tends to zero. Once $\ell$ is large enough that all these errors are at most $1/(k+1)$, the proof of the bound above applies unchanged, since
+\[
+ \frac{m-r}{m}\int|R_\ell(s,z)-R_k(s,z)|\dd\mu^{n-r}(z)
+ \le\frac1{k+1}+\frac{m-r}{m}e_s(f_k).
+\]
+Consequently $\limsup_{\ell\to\infty}\norm{W^{(\ell)}(Y)-W^{(k)}(Y)}_1\le B_k(Y)$. Letting $k=k_j$ tend to infinity proves that the full sequence converges almost everywhere to $W$. Now repeat the dominated convergence argument above for the full sequence to obtain $B_k\to0$. This proves the bound~\eqref{result}.\qedm
+
+\sub{Forward transition}
+The identity $R_{f_*}=P$ gives, for $P$-almost every $X$,
+\begin{equation}\label{birth}
+ \int a_X(t)W_m(X,t)\dd\mu(t)=1 .
+\end{equation}
+Each trial succeeds with probability $1/H(X)$. The accepted density relative to $\mu$ is $a_X(t)W_m(X,t)$. For every bounded symmetric $F$,
+\[
+ \int P(X)a_X(t)W_m(X,t) F(X,t)\dd\mu^m
+ =\int Q(Y)F(Y)\sum_{i=1}^m W_i(Y)\dd\mu^m=\E_Q F.
+\]
+This proves the insertion assertion of Theorem~\ref{thm:error}. In particular no coupling of the two spectra is needed as input. The density of the added point alone is $|\var_n|^2$ relative to $\mu$, by subtracting the one-point intensities $\sum_{j<r}|\var_j|^2$ at the two sizes.
+
+\sub{An exact comparison}
+Draw an independent uniform $U\in(0,1)$. For $k=0,1,\ldots$, enclose $U$, $W_m^{(k)}(X,t)$ and $B_k(X,t)$ in intervals of width at most $2^{-k}$. Accept when $U$ is certified below $W_m^{(k)}-B_k/2$ and reject when it is certified above $W_m^{(k)}+B_k/2$. Otherwise increase $k$. An individual coordinate error is at most half the $\ell^1$ error since the differences sum to zero. The proposal pair is absolutely continuous with respect to $\mu^m$, and $U=W_m$ has probability zero. Thus the decision terminates almost surely.
+
+For Gaussian, circle and disk measures, all the finite integrals are computable with rigorous error bounds. On compact boxes the integrands are continuous computable functions. Uniform subdivision and interval enclosures suffice since each denominator is positive, with $\sum b_k\ge b_k(X)\ge H(X)^{-k}$ in \eqref{iter}. For tails use polynomial envelopes $a_XH(X)^k$, $mQ$, $(1+H)P$, $Q^2$ and $1$ for the update, retained law, residual, squared norm and fraction in \eqref{cert}, respectively. The tail of an envelope $G$ where $\max|z_j|>A$ is bounded by $A^{-2}\int G\sum |z_j|^2$, computable by moments uniformly on compact parameter boxes. This is a random-bit construction with real inputs accessed to arbitrary precision. One can approximate a proposed real point lazily, retaining the same random bits on each refinement. The result gives no bound on the expected cost of the nested integrations.
+
+\sub{Other approximations}
+The inequality in \eqref{result} works for any computable finite symmetric score $g$ in place of $f_k$ and any strictly positive padding in place of $1/(k+1)$. Thus a faster approximation can also be tested. Convergence of the bound is proved here for \eqref{iter}.
+
+\subsection{The first correction in dimension two}
+For GUE at $n=2$, $a_{(x,y)}(t)=(t-x)^2(t-y)^2/2$ and
+\[
+ b_1(x,y)=\frac{6}{3+x^2+4xy+y^2+x^2y^2}.
+\]
+This is the first iterate. The exact insertion density is $(t-x)^2(t-y)^2 W_3(x,y,t)/2$ relative to the standard Gaussian. At $n=1$ the exact probability of deleting $t$ is $|t|^2/(|x|^2+|t|^2)$ for GUE and complex Ginibre. Substitution in \eqref{birth} cancels the odd cross term, and the score $-\log|x|^2$ (assigned any finite value at zero) gives this rule almost surely, so uniqueness applies.
+
+For simulation from $a_X\dd\mu/H$, expand the polynomial $q_X(t)=\prod_j(t-x_j)$ in the orthonormal basis. Cauchy--Schwarz gives $a_X/H\le K_m(t):=\sum_{j<m}|\var_j(t)|^2$. One may propose from $K_m\dd\mu/m$ and accept with probability $a_X/(HK_m)$. This inner rejection step has mean $m$ trials. The proposal is a uniform mixture of the one-variable laws $|\var_j|^2\dd\mu$, sampled by ordinary inversion (uniform phase and radial inversion in the planar cases). Isolated polynomial zeros do not obstruct strict bracketing of quantiles.
+
+
+\section*{Acknowledgements and funding}
+I thank Russell Lyons for mentioning these questions in conversation and for discussions about them. The question about natural couplings and the examples on the sphere, plane and disk appear in \cite[\S3.8]{lyons}.
+
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results and audit each other's work; see the Math Brain paper~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author chose the questions, from the survey \cite{lyons} and conversations with Russell Lyons, and directed the work. This paper was developed with extensive assistance from OpenAI's ChatGPT and Codex, including AI agents working on parallel assignments. Their contributions included proposing mathematical arguments, seeking counterexamples, checking calculations and references, writing verification programs, and drafting and revising the text. The draft was then audited in 100 separate research and review assignments, each carried out by a GPT-6.3 agent (OpenAI) at its highest reasoning setting; an index of the assignments is in the source package. One Claude agent (Claude Opus~5.5, Anthropic) compared the abstract and introduction with \cite{lyons,lyons03}, checked the proof of Theorem~\ref{thm:race} and the deduction of Corollary~\ref{cor:fockball}, and edited the end matter. The mathematics rests on the stochastic domination theorem of Lyons \cite{lyons03,lyons}, the Palm calculus of Hough, Krishnapur, Peres and Vir\'ag \cite{hkpv} and Purbhoo's theorem \cite{purbhoo}. These checks are computational and informal. The manuscript has not been formally verified or independently refereed. The author is responsible for every claim in the paper and for any error that remains.
+
+\section*{Code}
+The accompanying source package contains the exact arithmetic checks for the matching rule, the small grids, the finite comparison and the window bound. It also contains numerical examples of the conditional laws. Only the finite identities specified in the text are checked by enumeration.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{qz} K. Adhikari, N. K. Reddy, T. R. Reddy and K. Saha, \emph{Determinantal point processes in the plane from products of random matrices}, \href{https://arxiv.org/abs/1308.6817}{arXiv:1308.6817}.
+\bibitem{berman} R. J. Berman, \emph{Determinantal point processes and fermions on complex manifolds: Bulk universality}, \href{https://arxiv.org/abs/0811.3341}{arXiv:0811.3341}.
+\bibitem{bd} P. Bourgade and G. Dubach, \emph{The distribution of overlaps between eigenvectors of Ginibre matrices}, \href{https://arxiv.org/abs/1801.01219}{arXiv:1801.01219}.
+\bibitem{bnn} P. Bourgade, J. Najnudel and A. Nikeghbali, \emph{A unitary extension of virtual permutations}, Int. Math. Res. Not. IMRN (2013), 4101--4134. \href{https://arxiv.org/abs/1102.2633}{arXiv:1102.2633}.
+\bibitem{de} P. Diaconis and S. N. Evans, \emph{Linear functionals of eigenvalues of random matrices}, Trans. Amer. Math. Soc. \textbf{353} (2001), 2615--2633. \href{https://statistics.berkeley.edu/sites/default/files/tech-reports/577.pdf}{Author's version}.
+\bibitem{debeta} I. Dumitriu and A. Edelman, \emph{Matrix models for beta ensembles}, J. Math. Phys. \textbf{43} (2002), 5830--5847. \href{https://arxiv.org/abs/math-ph/0206043}{arXiv:math-ph/0206043}.
+\bibitem{hkpv} J. B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Determinantal processes and independence}, Probab. Surv. \textbf{3} (2006), 206--229. \href{https://arxiv.org/abs/math/0503110}{arXiv:math/0503110}.
+\bibitem{lyons03} R. Lyons, \emph{Determinantal probability measures}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{98} (2003), 167--212. \href{https://doi.org/10.1007/s10240-003-0016-0}{doi:10.1007/s10240-003-0016-0}.
+\bibitem{lyons} R. Lyons, \emph{Determinantal probability: Basic properties and conjectures}, Proceedings of the International Congress of Mathematicians, Seoul 2014, vol. IV, 137--161. \href{https://arxiv.org/abs/1406.2707}{arXiv:1406.2707}.
+\bibitem{mo} J. M{\o}ller and E. O'Reilly, \emph{Couplings for determinantal point processes and their reduced Palm distributions with a view to quantifying repulsiveness}, \href{https://arxiv.org/abs/1806.07347}{arXiv:1806.07347}.
+\bibitem{pem} R. Pemantle, \emph{Towards a theory of negative dependence}, J. Math. Phys. \textbf{41} (2000), 1371--1390.
+\bibitem{purbhoo} K. Purbhoo, \emph{Total nonnegativity and stable polynomials}, Canad. Math. Bull. \textbf{61} (2018), 836--847. \href{https://arxiv.org/abs/1611.07548}{arXiv:1611.07548}.
+\bibitem{rusch} L. R\"uschendorf, \emph{Convergence of the iterative proportional fitting procedure}, Ann. Statist. \textbf{23} (1995), 1160--1174.
+\bibitem{shmalo} Y. Shmalo, \emph{Reductions and sufficient conditions for Lyons's disjoint-union coupling question for determinantal measures}, 2026, \href{https://doi.org/10.5281/zenodo.25017673}{doi:10.5281/zenodo.25017673}.
+\bibitem{tripathi} R. Tripathi, \emph{Determinantal processes and stochastic domination}, master's thesis, Indian Institute of Science, 2019. \href{https://arxiv.org/abs/2009.09141}{arXiv:2009.09141}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
